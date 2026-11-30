@@ -2,6 +2,7 @@
 
 const record = window.RESEARCH_DATA;
 const titles = {
+  'receipt-recovery': 'Recovering a committed action',
   overview: 'Harness overview', baseline: 'Baseline v1', harness: 'Case explorer', methods: 'Studies & tests',
   'experiment-01': 'Tool feedback & recovery',
   'experiment-02': 'Less investigation, no more useful help',
@@ -13,6 +14,7 @@ let selectedMetric = 'help';
 
 function showPage({initial = false} = {}) {
   const requested = location.hash.slice(1);
+  if (requested === 'receipt-recovery') { location.replace('receipt-recovery.html'); return; }
   if (requested === 'main') return;
   const target = document.getElementById(requested);
   const containingPage = target?.closest('.page');

@@ -25,8 +25,8 @@
     },
     {
       "path": "app.js",
-      "sha256": "b7fcf75d69d65d444b2bf30da357f878e393b7fbac8119a9ccfb82ae853f2334",
-      "bytes": 12918
+      "sha256": "01875b14d93ec35f4f6c7cab175b6019e4179eea96fa7b0333776afeafab0d08",
+      "bytes": 12932
     },
     {
       "path": "architecture.css",
@@ -50,8 +50,8 @@
     },
     {
       "path": "data.js",
-      "sha256": "e6f2a2e1fe25c830da8d703a4a81f2570847176b612d35ec7d59f144ae17e941",
-      "bytes": 209966
+      "sha256": "e99dadff36d43c3e12a3c202b1f039619ac3953ba20f687763fd2ebe646c1506",
+      "bytes": 210741
     },
     {
       "path": "data/acting-on-time.json",
@@ -729,9 +729,14 @@
       "bytes": 1124
     },
     {
+      "path": "data/receipt-recovery.json",
+      "sha256": "0d0930bd76a3a0fd662e6cc93cb474d6742947e6b8a4d6e3df5448bc49990b5c",
+      "bytes": 18490
+    },
+    {
       "path": "data/research-record.json",
-      "sha256": "25296eea20d76ff6f8c09794a6462e30bbbf83c9df513234d8672ca265c33895",
-      "bytes": 305996
+      "sha256": "0893f14273f4cb464b6e5cc077e6892e6d0ec15b8d88f6dcbf123cdcb8f397bc",
+      "bytes": 299705
     },
     {
       "path": "data/results.csv",
@@ -2345,8 +2350,8 @@
     },
     {
       "path": "index.html",
-      "sha256": "4c8aa7497b19b6e38bfee74c1ba8f2b074f5f36263b686938cdf16470aeb79a7",
-      "bytes": 78352
+      "sha256": "31b378712a6d0ea7677247746c96b79baa37b294e5335417963d852671a0da24",
+      "bytes": 78226
     },
     {
       "path": "intent-retention.html",
@@ -2432,6 +2437,21 @@
       "path": "reader-ui.js",
       "sha256": "3d2697ce3cc255bc4ed797ecfc6c98a83bee85e4b5ba52372185680ec5c9ca43",
       "bytes": 742
+    },
+    {
+      "path": "receipt-recovery.css",
+      "sha256": "7d5d24deb15fc8377a178c8e6760c49e5e37aca64088638aca7877e83b155ef7",
+      "bytes": 5837
+    },
+    {
+      "path": "receipt-recovery.html",
+      "sha256": "6bb3176ce70c99f382d2243aded08d4c090b43c002eaae44c5ec546dc7b0a705",
+      "bytes": 19800
+    },
+    {
+      "path": "receipt-recovery.js",
+      "sha256": "2e9e8416351ba8930bb998670a434115e78c209b7ff2c0d70d5c7ef10eed2f0d",
+      "bytes": 3732
     },
     {
       "path": "recent-entry.css",

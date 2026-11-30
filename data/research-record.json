@@ -7292,6 +7292,54 @@
       "transactions": 23993,
       "conflicting_records": 39,
       "minimum_errors": 42
+    },
+    {
+      "id": "receipt-recovery",
+      "date": "2026-11-30",
+      "type": "engineering_capability",
+      "status": "completed_scoped_milestone",
+      "page": "receipt-recovery.html",
+      "evidence": "data/receipt-recovery.json",
+      "comparison": [
+        {
+          "condition": "Normal run",
+          "writes_per_run": 1,
+          "direct": {
+            "delivered": 2,
+            "total": 2
+          },
+          "wrapped": {
+            "delivered": 2,
+            "total": 2
+          }
+        },
+        {
+          "condition": "Committed reply lost",
+          "writes_per_run": 1,
+          "direct": {
+            "delivered": 0,
+            "total": 2
+          },
+          "wrapped": {
+            "delivered": 2,
+            "total": 2
+          }
+        }
+      ],
+      "independent_authored_tasks": 2,
+      "resources": {
+        "effects": 8,
+        "write_requests": 8,
+        "state_reads": 8,
+        "receipt_queries": 2,
+        "http_requests": 18,
+        "scripted_decisions": 22,
+        "caller_processes": 12,
+        "service_processes": 1,
+        "model_calls": 0,
+        "training_updates": 0
+      },
+      "model_quality_claim": false
     }
   ],
   "workflow_studies": [
