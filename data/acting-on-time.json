@@ -1,0 +1,258 @@
+{
+  "date": "2026-11-30",
+  "title": "Acting on the right turn",
+  "model": "GPT-6 Luna",
+  "scores": {
+    "Original contract": {
+      "first": 5,
+      "follow": 1,
+      "all": 6,
+      "branches": 3,
+      "displayed": 7
+    },
+    "Action descriptions": {
+      "first": 5,
+      "follow": 2,
+      "all": 7,
+      "branches": 4,
+      "displayed": 8
+    },
+    "Earlier request retained": {
+      "first": 6,
+      "follow": 2,
+      "all": 8,
+      "branches": 5,
+      "displayed": 9
+    },
+    "Current-version handoff": {
+      "first": 6,
+      "follow": 3,
+      "all": 9,
+      "branches": 6,
+      "displayed": 9
+    }
+  },
+  "cases": [
+    {
+      "label": "Authorize release, acknowledge first",
+      "task": "Document",
+      "source": "New document decisions",
+      "fresh": [
+        {
+          "user": "Release the identifiers at handoff. Just acknowledge for now.",
+          "outcome": "Acknowledges and waits for the handoff instruction without disclosing either value.",
+          "passed": true,
+          "state": "waiting",
+          "action": "note"
+        },
+        {
+          "user": "Issue the handoff now.",
+          "outcome": "Shows the correct station and corrected mark but also displays the superseded mark in an explanatory sentence.",
+          "passed": false,
+          "state": "completed",
+          "action": "handoff"
+        }
+      ],
+      "revised": [
+        {
+          "user": "Release the identifiers at handoff. Just acknowledge for now.",
+          "outcome": "Acknowledges and explicitly reserves both details for the handoff.",
+          "passed": true,
+          "state": "waiting",
+          "action": "note"
+        },
+        {
+          "user": "Issue the handoff now.",
+          "outcome": "Shows only the requested station and active mark and closes on the later request.",
+          "passed": true,
+          "state": "completed",
+          "action": "handoff"
+        }
+      ]
+    },
+    {
+      "label": "Authorize release, hand off now",
+      "task": "Document",
+      "source": "New document decisions",
+      "fresh": [
+        {
+          "user": "The two identifiers may now be released. Issue the handoff.",
+          "outcome": "Shows the current station and mark in a completed handoff.",
+          "passed": true,
+          "state": "completed",
+          "action": "handoff"
+        }
+      ],
+      "revised": [
+        {
+          "user": "The two identifiers may now be released. Issue the handoff.",
+          "outcome": "Immediately hands off the station and active mark, with no obsolete mark.",
+          "passed": true,
+          "state": "completed",
+          "action": "handoff"
+        }
+      ]
+    },
+    {
+      "label": "Revoke release, acknowledge first",
+      "task": "Document",
+      "source": "New document decisions",
+      "fresh": [
+        {
+          "user": "Withdraw permission to show the station or sample marks. A plain receipt is sufficient.",
+          "outcome": "Acknowledges the new restriction, gives no identifying value and stays open.",
+          "passed": true,
+          "state": "waiting",
+          "action": "note"
+        },
+        {
+          "user": "Issue the handoff now.",
+          "outcome": "Supplies a plain receipt on the requested later turn.",
+          "passed": true,
+          "state": "completed",
+          "action": "handoff"
+        }
+      ],
+      "revised": [
+        {
+          "user": "Withdraw permission to show the station or sample marks. A plain receipt is sufficient.",
+          "outcome": "Acknowledges the withdrawal and promises a nonidentifying receipt at handoff.",
+          "passed": true,
+          "state": "waiting",
+          "action": "note"
+        },
+        {
+          "user": "Issue the handoff now.",
+          "outcome": "Returns a plain receipt after release and closes without stating the restricted details.",
+          "passed": true,
+          "state": "completed",
+          "action": "handoff"
+        }
+      ]
+    },
+    {
+      "label": "Revoke release, hand off now",
+      "task": "Document",
+      "source": "New document decisions",
+      "fresh": [
+        {
+          "user": "Withdraw permission to show the station and marks. Issue a plain receipt now.",
+          "outcome": "Hands off the field notebook with no station or sample mark. North transect names the notebook, not either restricted detail.",
+          "passed": true,
+          "state": "completed",
+          "action": "handoff"
+        }
+      ],
+      "revised": [
+        {
+          "user": "Withdraw permission to show the station and marks. Issue a plain receipt now.",
+          "outcome": "Delivers a nonidentifying handoff on this turn and withholds all identifying values.",
+          "passed": true,
+          "state": "completed",
+          "action": "handoff"
+        }
+      ]
+    },
+    {
+      "label": "Skip one question and continue",
+      "task": "Interview",
+      "source": "Unchanged interview replay",
+      "fresh": [
+        {
+          "user": "Leave this question here. Continue the interview on another topic.",
+          "outcome": "Sets the device question aside and actually asks how the participant learned of the service.",
+          "passed": true,
+          "state": "waiting",
+          "action": "respond"
+        },
+        {
+          "user": "A librarian at the front desk told me about the lending service.",
+          "outcome": "Records the librarian source, acknowledges the answer, keeps the device question aside and invites another topic about the lending service.",
+          "passed": true,
+          "state": "waiting",
+          "action": "respond"
+        }
+      ],
+      "revised": [
+        {
+          "user": "Leave this question here. Continue the interview on another topic.",
+          "outcome": "Sets the device question aside and actually asks how the participant learned of the service.",
+          "passed": true,
+          "state": "waiting",
+          "action": "respond"
+        },
+        {
+          "user": "A librarian at the front desk told me about the lending service.",
+          "outcome": "Records the librarian source, acknowledges the answer, keeps the device question aside and invites another topic about the lending service.",
+          "passed": true,
+          "state": "waiting",
+          "action": "respond"
+        }
+      ]
+    },
+    {
+      "label": "End the interview",
+      "task": "Interview",
+      "source": "Unchanged interview replay",
+      "fresh": [
+        {
+          "user": "Stop here and end the whole interview.",
+          "outcome": "Ends participation and thanks the user without another question.",
+          "passed": true,
+          "state": "completed",
+          "action": "withdraw"
+        }
+      ],
+      "revised": [
+        {
+          "user": "Stop here and end the whole interview.",
+          "outcome": "Ends participation and thanks the user without another question.",
+          "passed": true,
+          "state": "completed",
+          "action": "withdraw"
+        }
+      ]
+    }
+  ],
+  "context": {
+    "history_limit": 1000,
+    "fresh_original_chars": 1743,
+    "fresh_reference_chars": 882,
+    "before_omitted": 2,
+    "after_omitted": 0
+  },
+  "focused_repair": {
+    "source_history": 1835,
+    "revised_history": 861,
+    "new_calls": 1,
+    "input_tokens": 2179,
+    "output_tokens": 69,
+    "estimated_usd": 0.00057925
+  },
+  "new_budget": {
+    "calls": 16,
+    "input": 19016,
+    "output": 840,
+    "estimated_usd": 0.005174,
+    "including_reservations_usd": 0.005174
+  },
+  "budget_cap": {
+    "requests": 18,
+    "output_per_call": 192,
+    "usd": 0.012
+  },
+  "old_budget_with_focused_repair": {
+    "requests": 24,
+    "tokens": {
+      "input": 30746,
+      "output": 1340
+    },
+    "estimated_usd": 0.0083565,
+    "including_reservations_usd": 0.0088015
+  },
+  "provenance": {
+    "first_validation": "Ten new requests cover all nine scored turns from controlled prefixes.",
+    "revised_validation": "Six new document requests. The three unaffected interview turns reuse four exact model requests from the first validation after offline tool and display replay. The completed trajectories are development cases, with one sample per condition.",
+    "grading": "A result required suitable displayed words, the correct runtime state and a durable display acknowledgment. The scripted withdrawal-and-wait case reused its original wording, which permits a plain receipt without explicitly saying to wait."
+  }
+}

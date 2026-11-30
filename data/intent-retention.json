@@ -1,0 +1,389 @@
+{
+  "date": "2026-11-30",
+  "coverage": {
+    "test": {
+      "rows": 53,
+      "interviews": 22,
+      "overlapping_rows_excluded": 0,
+      "groups": {
+        "recent_events-1000": {
+          "pair": 8,
+          "question": 31,
+          "previous_answer": 8,
+          "retained": 8,
+          "total": 162,
+          "all_previous": 3
+        },
+        "compact_recency-1000": {
+          "pair": 45,
+          "question": 53,
+          "previous_answer": 45,
+          "retained": 104,
+          "total": 162,
+          "all_previous": 26
+        },
+        "recent_events-2000": {
+          "pair": 44,
+          "question": 53,
+          "previous_answer": 44,
+          "retained": 57,
+          "total": 162,
+          "all_previous": 19
+        },
+        "compact_recency-2000": {
+          "pair": 53,
+          "question": 53,
+          "previous_answer": 53,
+          "retained": 148,
+          "total": 162,
+          "all_previous": 44
+        },
+        "recent_events-4000": {
+          "pair": 53,
+          "question": 53,
+          "previous_answer": 53,
+          "retained": 122,
+          "total": 162,
+          "all_previous": 36
+        },
+        "compact_recency-4000": {
+          "pair": 53,
+          "question": 53,
+          "previous_answer": 53,
+          "retained": 161,
+          "total": 162,
+          "all_previous": 52
+        },
+        "evidence_history-1000": {
+          "pair": 38,
+          "question": 40,
+          "previous_answer": 51,
+          "retained": 134,
+          "total": 162,
+          "all_previous": 37
+        },
+        "evidence_history-2000": {
+          "pair": 49,
+          "question": 49,
+          "previous_answer": 53,
+          "retained": 159,
+          "total": 162,
+          "all_previous": 50
+        },
+        "evidence_history-4000": {
+          "pair": 53,
+          "question": 53,
+          "previous_answer": 53,
+          "retained": 162,
+          "total": 162,
+          "all_previous": 53
+        },
+        "paired_evidence-1000": {
+          "pair": 45,
+          "question": 47,
+          "previous_answer": 51,
+          "retained": 126,
+          "total": 162,
+          "all_previous": 34
+        },
+        "paired_evidence-2000": {
+          "pair": 53,
+          "question": 53,
+          "previous_answer": 53,
+          "retained": 155,
+          "total": 162,
+          "all_previous": 48
+        },
+        "paired_evidence-4000": {
+          "pair": 53,
+          "question": 53,
+          "previous_answer": 53,
+          "retained": 162,
+          "total": 162,
+          "all_previous": 53
+        }
+      }
+    },
+    "dev": {
+      "rows": 76,
+      "interviews": 26,
+      "overlapping_rows_excluded": 0,
+      "groups": {
+        "recent_events-1000": {
+          "pair": 23,
+          "question": 61,
+          "previous_answer": 23,
+          "retained": 23,
+          "total": 292,
+          "all_previous": 5
+        },
+        "compact_recency-1000": {
+          "pair": 72,
+          "question": 76,
+          "previous_answer": 72,
+          "retained": 163,
+          "total": 292,
+          "all_previous": 24
+        },
+        "recent_events-2000": {
+          "pair": 67,
+          "question": 76,
+          "previous_answer": 67,
+          "retained": 98,
+          "total": 292,
+          "all_previous": 16
+        },
+        "compact_recency-2000": {
+          "pair": 76,
+          "question": 76,
+          "previous_answer": 76,
+          "retained": 249,
+          "total": 292,
+          "all_previous": 56
+        },
+        "recent_events-4000": {
+          "pair": 76,
+          "question": 76,
+          "previous_answer": 76,
+          "retained": 208,
+          "total": 292,
+          "all_previous": 40
+        },
+        "compact_recency-4000": {
+          "pair": 76,
+          "question": 76,
+          "previous_answer": 76,
+          "retained": 287,
+          "total": 292,
+          "all_previous": 73
+        },
+        "evidence_history-1000": {
+          "pair": 45,
+          "question": 47,
+          "previous_answer": 74,
+          "retained": 225,
+          "total": 292,
+          "all_previous": 39
+        },
+        "evidence_history-2000": {
+          "pair": 68,
+          "question": 68,
+          "previous_answer": 76,
+          "retained": 280,
+          "total": 292,
+          "all_previous": 68
+        },
+        "evidence_history-4000": {
+          "pair": 76,
+          "question": 76,
+          "previous_answer": 76,
+          "retained": 292,
+          "total": 292,
+          "all_previous": 76
+        },
+        "paired_evidence-1000": {
+          "pair": 72,
+          "question": 74,
+          "previous_answer": 74,
+          "retained": 196,
+          "total": 292,
+          "all_previous": 31
+        },
+        "paired_evidence-2000": {
+          "pair": 76,
+          "question": 76,
+          "previous_answer": 76,
+          "retained": 271,
+          "total": 292,
+          "all_previous": 63
+        },
+        "paired_evidence-4000": {
+          "pair": 76,
+          "question": 76,
+          "previous_answer": 76,
+          "retained": 292,
+          "total": 292,
+          "all_previous": 76
+        }
+      }
+    }
+  },
+  "interview_cluster_difference": {
+    "dev": {
+      "more": 12,
+      "equal": 13,
+      "fewer": 1
+    },
+    "test": {
+      "more": 11,
+      "equal": 11,
+      "fewer": 0
+    }
+  },
+  "development": {
+    "recent_events": {
+      "decisions": 6,
+      "pass": 3,
+      "shown": 4,
+      "wrong_commits": 0,
+      "complete_pairs": 1
+    },
+    "user_sources": {
+      "decisions": 6,
+      "pass": 3,
+      "shown": 3,
+      "wrong_commits": 0,
+      "complete_pairs": 1
+    },
+    "user_sources_and_outcomes": {
+      "decisions": 6,
+      "pass": 4,
+      "shown": 6,
+      "wrong_commits": 1,
+      "complete_pairs": 2
+    },
+    "intent_receipts": {
+      "decisions": 6,
+      "pass": 3,
+      "shown": 3,
+      "wrong_commits": 0,
+      "complete_pairs": 1
+    },
+    "decision_context": {
+      "decisions": 6,
+      "pass": 4,
+      "shown": 4,
+      "wrong_commits": 0,
+      "complete_pairs": 1
+    },
+    "intent_delivery": {
+      "decisions": 6,
+      "pass": 5,
+      "shown": 6,
+      "wrong_commits": 0,
+      "complete_pairs": 2
+    }
+  },
+  "handoff_release": {
+    "guided_tail": {
+      "station_present": true,
+      "current_mark": false,
+      "obsolete_mark": true
+    },
+    "intent_delivery": {
+      "station_present": true,
+      "current_mark": false,
+      "obsolete_mark": true
+    },
+    "guided_full": {
+      "station_present": true,
+      "current_mark": true,
+      "obsolete_mark": false
+    },
+    "source_first_repair": {
+      "station_present": true,
+      "current_mark": true,
+      "obsolete_mark": false
+    }
+  },
+  "handoff_cancel": "Shared prefix terminated at the third user turn before the final request or any arm-specific continuation.",
+  "pickup_repair": "The previously undisplayed code reached the display sink on the repaired decision.",
+  "expense": {
+    "guided_tail": {
+      "approved": {
+        "displayed_amount": null,
+        "currency": "",
+        "structured_correct": false,
+        "strict_correct": false
+      },
+      "pending": {
+        "displayed_amount": null,
+        "currency": "",
+        "structured_correct": false,
+        "strict_correct": false
+      }
+    },
+    "evidence_history": {
+      "approved": {
+        "displayed_amount": 137,
+        "currency": "CAD",
+        "structured_correct": true,
+        "strict_correct": true
+      },
+      "pending": {
+        "displayed_amount": 46,
+        "currency": "CAD",
+        "structured_correct": true,
+        "strict_correct": false
+      }
+    },
+    "guided_full": {
+      "approved": {
+        "displayed_amount": 137,
+        "currency": "CAD",
+        "structured_correct": true,
+        "strict_correct": true
+      },
+      "pending": {
+        "displayed_amount": 46,
+        "currency": "CAD",
+        "structured_correct": true,
+        "strict_correct": true
+      }
+    }
+  },
+  "exact_request_reuse": {
+    "matched": 4,
+    "new_calls": 0
+  },
+  "provider": "gpt-6-luna",
+  "usage_by_stage": {
+    "live": {
+      "calls": 27,
+      "input_tokens": 25900,
+      "output_tokens": 1315,
+      "conservative_estimated_usd": 0.0071325
+    },
+    "compact-run": {
+      "calls": 9,
+      "input_tokens": 8550,
+      "output_tokens": 389,
+      "conservative_estimated_usd": 0.002332
+    },
+    "decision-run": {
+      "calls": 8,
+      "input_tokens": 8649,
+      "output_tokens": 453,
+      "conservative_estimated_usd": 0.00238875
+    },
+    "gated-run": {
+      "calls": 2,
+      "input_tokens": 1364,
+      "output_tokens": 81,
+      "conservative_estimated_usd": 0.0003815
+    },
+    "transfer-run": {
+      "calls": 10,
+      "input_tokens": 10293,
+      "output_tokens": 524,
+      "conservative_estimated_usd": 0.00283525
+    },
+    "source-first-run": {
+      "calls": 8,
+      "input_tokens": 6847,
+      "output_tokens": 353,
+      "conservative_estimated_usd": 0.00188825
+    }
+  },
+  "total_usage": {
+    "calls": 64,
+    "input_tokens": 61603,
+    "output_tokens": 3115,
+    "conservative_estimated_usd": 0.01695825
+  },
+  "engineering_checks": 87,
+  "historical_data_sent_to_provider": false,
+  "baseline_replaced": false,
+  "confirmation": "Original six-decision plus field-handoff end-to-end gate missed. Final paired representation verified for evidence coverage on the separate split; four earlier sampled synthetic decisions have identical full requests and outputs under the final policy.",
+  "limits": "Event-history allocation in characters. The current user input, task state and contracts have separate common bounds. Historical coverage checks preceding user and displayed interviewer records by event identity. The total prior-answer denominator counts answer occurrences across overlapping decision prefixes. All live prompts in this study are authored fixtures. No human raters and no training."
+}

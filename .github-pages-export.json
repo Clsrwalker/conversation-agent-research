@@ -19,6 +19,11 @@
       "bytes": 2578
     },
     {
+      "path": "acting-on-time.html",
+      "sha256": "425a334123c107b5ad975083403255669519963cd739aa7abdc536a8abe87e8d",
+      "bytes": 10072
+    },
+    {
       "path": "app.js",
       "sha256": "b7fcf75d69d65d444b2bf30da357f878e393b7fbac8119a9ccfb82ae853f2334",
       "bytes": 12918
@@ -45,8 +50,13 @@
     },
     {
       "path": "data.js",
-      "sha256": "c4a72e68ed4a82fa558846fb28e8037740cf320abbcf1fe7cb2b0ab1f57b993c",
-      "bytes": 208896
+      "sha256": "e6f2a2e1fe25c830da8d703a4a81f2570847176b612d35ec7d59f144ae17e941",
+      "bytes": 209966
+    },
+    {
+      "path": "data/acting-on-time.json",
+      "sha256": "f4efa918980f7c6bdd71c6e7bb931357731e435af4e6cdf1b75261e855033538",
+      "bytes": 8789
     },
     {
       "path": "data/analyze_harness_latency.py",
@@ -237,6 +247,11 @@
       "path": "data/human-interview-data/release-validation.json",
       "sha256": "29b8fcc351746932629f8868bdc776e07b66fa431b8bca1eafcc838e8e3fa326",
       "bytes": 1576
+    },
+    {
+      "path": "data/intent-retention.json",
+      "sha256": "f0ee0041c420c78b0e665b87587d942ae5825a63c750750bba41c258ff55b1ec",
+      "bytes": 10399
     },
     {
       "path": "data/intent-role-diagnostics-validation.json",
@@ -619,6 +634,11 @@
       "bytes": 62320
     },
     {
+      "path": "data/participation-scope.json",
+      "sha256": "e69e69e1be778e44402e6d4130645d68005ccf3002adc5e195966d5ee1a4c4bb",
+      "bytes": 3098
+    },
+    {
       "path": "data/private-lab-backend-tests.txt",
       "sha256": "c0aa0bb440d7ababa2641b007172a14b1815124d9858a624e0bb4f65c1bc8ff7",
       "bytes": 10960
@@ -710,8 +730,8 @@
     },
     {
       "path": "data/research-record.json",
-      "sha256": "c6000c19b598d5fa028f6d6bea9bfd11df58c3b2c052f0fffc99a9e103351954",
-      "bytes": 304633
+      "sha256": "25296eea20d76ff6f8c09794a6462e30bbbf83c9df513234d8672ca265c33895",
+      "bytes": 305996
     },
     {
       "path": "data/results.csv",
@@ -2124,6 +2144,11 @@
       "bytes": 10461
     },
     {
+      "path": "data/transaction-outcomes.json",
+      "sha256": "d7ba40f1ebc6ae246bded5133f7cbb50fb45860c8d4ef1e3d55a602a9b277c03",
+      "bytes": 10223
+    },
+    {
       "path": "data/vista-harness/aggregate.json",
       "sha256": "e4965f2c519bff8aaf301735a60da259932567e6ff031b47a96e54480a177b0b",
       "bytes": 4077
@@ -2320,8 +2345,13 @@
     },
     {
       "path": "index.html",
-      "sha256": "971a9408f30567f4b29b935dab64622d0d4113a40e4ed790b6eb873f7f760e43",
-      "bytes": 77614
+      "sha256": "4c8aa7497b19b6e38bfee74c1ba8f2b074f5f36263b686938cdf16470aeb79a7",
+      "bytes": 78352
+    },
+    {
+      "path": "intent-retention.html",
+      "sha256": "fb66229f75f43b0d7d9e3338cf2d84a35118e6cab57714c158154269db362149",
+      "bytes": 12796
     },
     {
       "path": "intent-role-separation.html",
@@ -2389,6 +2419,11 @@
       "bytes": 1714
     },
     {
+      "path": "participation-scope.html",
+      "sha256": "b30853dd189bc257e5d89530f223453407be6258369718c1f3f381a7b7a054e9",
+      "bytes": 6349
+    },
+    {
       "path": "reader-ui.css",
       "sha256": "d4337ed69d408f971944c2ab7ae84f14ae3f708e2ad602a4b3636eee6161122b",
       "bytes": 10825
@@ -2432,6 +2467,11 @@
       "path": "tracker-reading.js",
       "sha256": "3412754e34276c6356b33823f1a66ad0eebba211df53fd877591ff802af4fef3",
       "bytes": 563
+    },
+    {
+      "path": "transaction-outcomes.html",
+      "sha256": "121f4c7d535ca34af7d3358c975b064e52f23f6df018202f81697a6359bda28a",
+      "bytes": 9953
     },
     {
       "path": "vista-harness.html",

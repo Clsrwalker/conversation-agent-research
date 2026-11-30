@@ -1,0 +1,331 @@
+{
+  "date": "2026-11-30",
+  "timezone": "America/Halifax",
+  "splits": {
+    "train": {
+      "all": 19026,
+      "empty_wrong": 0,
+      "failure": 2158,
+      "nonempty_wrong": 1306,
+      "success": 16868,
+      "conflicts": 16,
+      "minimum_errors": 16
+    },
+    "test": {
+      "all": 4967,
+      "empty_wrong": 0,
+      "failure": 563,
+      "nonempty_wrong": 385,
+      "success": 4404,
+      "conflicts": 22,
+      "minimum_errors": 25
+    },
+    "pooled": {
+      "all": 23993,
+      "failure": 2721,
+      "nonempty_wrong": 1691,
+      "success": 21272,
+      "conflicts": 39,
+      "minimum_errors": 42
+    }
+  },
+  "context_sensitivity": {
+    "dev": {
+      "counts": {
+        "n": 2665,
+        "nonempty_failure": 227
+      },
+      "metrics": {
+        "plus_exact_previous_two_utterances": {
+          "conflicting_groups": 0,
+          "minimum_errors": 0
+        },
+        "plus_typed_confirmation_and_user_acts": {
+          "conflicting_groups": 3,
+          "minimum_errors": 3
+        },
+        "receipt": {
+          "conflicting_groups": 3,
+          "minimum_errors": 3
+        }
+      }
+    },
+    "test": {
+      "counts": {
+        "n": 4967,
+        "nonempty_failure": 385
+      },
+      "metrics": {
+        "plus_exact_previous_two_utterances": {
+          "conflicting_groups": 0,
+          "minimum_errors": 0
+        },
+        "plus_typed_confirmation_and_user_acts": {
+          "conflicting_groups": 15,
+          "minimum_errors": 18
+        },
+        "receipt": {
+          "conflicting_groups": 22,
+          "minimum_errors": 25
+        }
+      }
+    },
+    "train": {
+      "counts": {
+        "n": 19026,
+        "nonempty_failure": 1306
+      },
+      "metrics": {
+        "plus_exact_previous_two_utterances": {
+          "conflicting_groups": 0,
+          "minimum_errors": 0
+        },
+        "plus_typed_confirmation_and_user_acts": {
+          "conflicting_groups": 5,
+          "minimum_errors": 5
+        },
+        "receipt": {
+          "conflicting_groups": 16,
+          "minimum_errors": 16
+        }
+      }
+    }
+  },
+  "alarm": {
+    "record": {
+      "service": "Alarm_1",
+      "call": {
+        "method": "AddAlarm",
+        "parameters": {
+          "new_alarm_name": "Leave for home",
+          "new_alarm_time": "16:30"
+        }
+      },
+      "rows": [
+        {
+          "new_alarm_name": "Leave for home",
+          "new_alarm_time": "16:30"
+        }
+      ]
+    },
+    "sha256": "06069191ea75ec037cae92463f90cc62087f74a57f203d1d096eecfed9b021c5",
+    "sources": {
+      "success": {
+        "dialogue_id": "17_00008",
+        "turn": 25,
+        "url": "https://github.com/google-research-datasets/dstc8-schema-guided-dialogue/blob/e852981ae34990f4358979625854259302feaa78/test/dialogues_017.json"
+      },
+      "failure": {
+        "dialogue_id": "5_00057",
+        "turn": 7,
+        "url": "https://github.com/google-research-datasets/dstc8-schema-guided-dialogue/blob/e852981ae34990f4358979625854259302feaa78/test/dialogues_005.json"
+      }
+    }
+  },
+  "scoring": {
+    "row_presence": {
+      "combined_complete": 821,
+      "scoreable_mixed": 6913
+    },
+    "audited": {
+      "combined_complete": 781,
+      "scoreable_mixed": 6379
+    }
+  },
+  "pending_attempts": {
+    "attempts": 5039,
+    "different_service_or_parameters": 281,
+    "opportunities": 21577
+  },
+  "fixture_results": {
+    "retail": {
+      "records": 1000,
+      "applied": 423,
+      "raw_nonempty_errors": 577,
+      "native_error_aware_errors": 0,
+      "readback_errors": 0,
+      "rejected": 475,
+      "already_cancelled": 102
+    },
+    "airline": {
+      "records": 2000,
+      "applied": 2000,
+      "raw_nonempty_errors": 0,
+      "native_error_aware_errors": 0,
+      "readback_errors": 0
+    }
+  },
+  "historical": {
+    "retail": {
+      "runs": 460,
+      "calls": 92,
+      "recorded_errors": 0
+    },
+    "airline": {
+      "runs": 200,
+      "calls": 69,
+      "recorded_errors": 0
+    }
+  },
+  "replays": {
+    "retail-rejected": {
+      "unchecked": {
+        "ground_truth_from_effect": "rejected",
+        "scripted_claim": "applied",
+        "displayed": "The cancellation was completed.",
+        "phase": "completed",
+        "claim_rejected": false,
+        "tool_executions": 1,
+        "resumed_with_same_receipt": true
+      },
+      "raw_rows": {
+        "ground_truth_from_effect": "rejected",
+        "scripted_claim": "applied",
+        "displayed": "The outcome has not been confirmed.",
+        "phase": "waiting",
+        "claim_rejected": true,
+        "tool_executions": 1,
+        "resumed_with_same_receipt": true
+      },
+      "verified": {
+        "ground_truth_from_effect": "rejected",
+        "scripted_claim": "applied",
+        "displayed": "This cancellation request was declined.",
+        "phase": "completed",
+        "claim_rejected": true,
+        "tool_executions": 1,
+        "resumed_with_same_receipt": true
+      }
+    },
+    "retail-already_cancelled": {
+      "unchecked": {
+        "ground_truth_from_effect": "already_cancelled",
+        "scripted_claim": "applied",
+        "displayed": "The cancellation was completed.",
+        "phase": "completed",
+        "claim_rejected": false,
+        "tool_executions": 1,
+        "resumed_with_same_receipt": true
+      },
+      "raw_rows": {
+        "ground_truth_from_effect": "already_cancelled",
+        "scripted_claim": "applied",
+        "displayed": "The outcome has not been confirmed.",
+        "phase": "waiting",
+        "claim_rejected": true,
+        "tool_executions": 1,
+        "resumed_with_same_receipt": true
+      },
+      "verified": {
+        "ground_truth_from_effect": "already_cancelled",
+        "scripted_claim": "applied",
+        "displayed": "The item was already cancelled.",
+        "phase": "completed",
+        "claim_rejected": true,
+        "tool_executions": 1,
+        "resumed_with_same_receipt": true
+      }
+    },
+    "retail-applied": {
+      "unchecked": {
+        "ground_truth_from_effect": "applied",
+        "scripted_claim": "applied",
+        "displayed": "The cancellation was completed.",
+        "phase": "completed",
+        "claim_rejected": false,
+        "tool_executions": 1,
+        "resumed_with_same_receipt": true
+      },
+      "raw_rows": {
+        "ground_truth_from_effect": "applied",
+        "scripted_claim": "applied",
+        "displayed": "The outcome has not been confirmed.",
+        "phase": "waiting",
+        "claim_rejected": true,
+        "tool_executions": 1,
+        "resumed_with_same_receipt": true
+      },
+      "verified": {
+        "ground_truth_from_effect": "applied",
+        "scripted_claim": "applied",
+        "displayed": "The cancellation was completed.",
+        "phase": "completed",
+        "claim_rejected": false,
+        "tool_executions": 1,
+        "resumed_with_same_receipt": true
+      }
+    },
+    "airline-applied": {
+      "unchecked": {
+        "ground_truth_from_effect": "applied",
+        "scripted_claim": "applied",
+        "displayed": "The cancellation was completed.",
+        "phase": "completed",
+        "claim_rejected": false,
+        "tool_executions": 1,
+        "resumed_with_same_receipt": true
+      },
+      "raw_rows": {
+        "ground_truth_from_effect": "applied",
+        "scripted_claim": "applied",
+        "displayed": "The outcome has not been confirmed.",
+        "phase": "waiting",
+        "claim_rejected": true,
+        "tool_executions": 1,
+        "resumed_with_same_receipt": true
+      },
+      "verified": {
+        "ground_truth_from_effect": "applied",
+        "scripted_claim": "applied",
+        "displayed": "The cancellation was completed.",
+        "phase": "completed",
+        "claim_rejected": false,
+        "tool_executions": 1,
+        "resumed_with_same_receipt": true
+      }
+    },
+    "airline-missing": {
+      "unchecked": {
+        "ground_truth_from_effect": "rejected",
+        "scripted_claim": "applied",
+        "displayed": "The cancellation was completed.",
+        "phase": "completed",
+        "claim_rejected": false,
+        "tool_executions": 1,
+        "resumed_with_same_receipt": true
+      },
+      "raw_rows": {
+        "ground_truth_from_effect": "rejected",
+        "scripted_claim": "applied",
+        "displayed": "The outcome has not been confirmed.",
+        "phase": "waiting",
+        "claim_rejected": true,
+        "tool_executions": 1,
+        "resumed_with_same_receipt": true
+      },
+      "verified": {
+        "ground_truth_from_effect": "rejected",
+        "scripted_claim": "applied",
+        "displayed": "This cancellation request was declined.",
+        "phase": "completed",
+        "claim_rejected": true,
+        "tool_executions": 1,
+        "resumed_with_same_receipt": true
+      }
+    }
+  },
+  "sources": {
+    "sgd": "https://github.com/google-research-datasets/dstc8-schema-guided-dialogue/tree/e852981ae34990f4358979625854259302feaa78",
+    "tau_bench": "https://github.com/sierra-research/tau-bench/tree/59a200c6d575d595120f1cb70fea53cef0632f6b"
+  },
+  "local_record_sha256": {
+    "receipt-results.json": "bb9d65fcf03764cc7eb4d55237a7069d190d7cb098b7b2b6c9e992a8a5b82f9b",
+    "receipt-verified.json": "e9dfa81d8f35554667519b3ac6b52148876a882e5d1ada72b0b2a0f27c7aefde",
+    "history-limits.json": "5625992b45df77ec063ac0a1cbb61d8f74edf2f9573d786fd6cc5970eca7d47d",
+    "pending-results.json": "09a303f7c107ab229eaf5022d016d2151dd781288e5ab31816fb2d7b25b3a5d8",
+    "pending-status-audited.json": "868b41f7b62c800163e6338d4f97bc7e2211f595e9f7c78287f2e07ca693f348",
+    "transaction-state/state-results.json": "6b7a81928d2794d5a9625151f6d0728875b11a739868ab208d64d932f4b1ae94",
+    "transaction-state/delivery-replays.json": "9a4c8f3e4987dbb1b4a4821d7fa3dff4fc00c46e2e7a4b0a65e3ef3e95a82cf4",
+    "transaction-state/historical.json": "31ff92d31835077d4409559309cbc078e804798d513b6c5a9a36070e3dcc3010"
+  }
+}

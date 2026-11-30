@@ -363,7 +363,7 @@
       "experiments/deep_conversation/benchmarks/TOOL_RECOVERY_RESULTS.md"
     ]
   },
-  "website_record_date": "2026-11-08",
+  "website_record_date": "2026-11-30",
   "investigation_progress": {
     "id": "experiment-02",
     "date": "2026-10-08",
@@ -7249,6 +7249,49 @@
       "new_model_calls": 0,
       "repairs_implemented": false,
       "mechanism_benefits": "proposed_not_measured"
+    },
+    {
+      "id": "participation-scope",
+      "date": "2026-11-30",
+      "type": "matched_interview_development_diagnostic",
+      "status": "completed",
+      "page": "participation-scope.html",
+      "evidence": "data/participation-scope.json",
+      "cases": 3,
+      "original_passes": 0,
+      "added_rule_passes": 2
+    },
+    {
+      "id": "intent-retention",
+      "date": "2026-11-30",
+      "type": "evidence_retention_and_controlled_actions",
+      "status": "completed_scoped_milestone",
+      "page": "intent-retention.html",
+      "evidence": "data/intent-retention.json",
+      "confirmation_prefixes": 76
+    },
+    {
+      "id": "acting-on-time",
+      "date": "2026-11-30",
+      "type": "action_timing",
+      "status": "completed_scoped_milestone",
+      "page": "acting-on-time.html",
+      "evidence": "data/acting-on-time.json",
+      "first_pass": 6,
+      "follow_pass": 3,
+      "fresh_turns_pass": 8,
+      "revised_turns_pass": 9
+    },
+    {
+      "id": "transaction-outcomes",
+      "date": "2026-11-30",
+      "type": "transaction_outcome_evidence",
+      "status": "completed_scoped_milestone",
+      "page": "transaction-outcomes.html",
+      "evidence": "data/transaction-outcomes.json",
+      "transactions": 23993,
+      "conflicting_records": 39,
+      "minimum_errors": 42
     }
   ],
   "workflow_studies": [
