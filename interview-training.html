@@ -1,56 +1,81 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Interview training: AI-rated speech gains, unresolved actions · Conversation Agent Research</title>
-<meta name="description" content="One Qwen3.5-9B QLoRA epoch lowers dev NLL by 24.92%; AI-blind review prefers step 218 in 65/104 pairs. Native action format remains unresolved.">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="reader-ui.css"><link rel="stylesheet" href="workflow-study.css">
-<style>
-.training-study{max-width:1060px;padding-bottom:70px;font-size:1rem}.training-study h1{font-size:clamp(2.5rem,6vw,4.25rem);line-height:1.07;letter-spacing:-.04em;max-width:900px}
-.training-study section{margin-top:3rem;padding-top:1.75rem;border-top:1px solid var(--line)}.training-study h2{font-size:1.75rem}.training-study p,.training-study li{line-height:1.75}.training-study li{margin-bottom:.75rem}
-.training-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;margin:2rem 0}.training-kpis strong{display:block;font-size:2.8rem;letter-spacing:-.04em}.training-kpis span,.training-note{color:var(--muted)}
-.training-table{overflow-x:auto;margin:1.5rem 0}.training-table table{width:100%;border-collapse:collapse}.training-table th,.training-table td{text-align:left;padding:.8rem .65rem;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}.training-table thead{font-size:.875rem;color:var(--muted)}.training-table caption{text-align:left;font-size:1rem;font-weight:600;margin-bottom:.7rem}
-.training-takeaway{border-left:3px solid var(--accent);padding-left:1.3rem}.training-local-nav{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.5rem;font-size:.95rem}.training-study code{overflow-wrap:anywhere}.training-study details{margin-top:1.25rem}.training-study summary{cursor:pointer}
-@media(max-width:650px){.training-kpis{grid-template-columns:1fr;gap:1rem}.training-kpis strong{font-size:2.2rem}.training-table table{min-width:540px}}
-</style><script src="reader-ui.js?v=20261027" defer></script></head><body><header class="masthead"><a class="wordmark" href="index.html#overview"><span class="mark" aria-hidden="true">c<span>·</span>a</span><span>Conversation Agent<span class="wordmark-sub">Research notebook</span></span></a><div class="masthead-right"><button id="theme-toggle" data-reader-theme class="icon-button" type="button" aria-label="Switch to dark theme">◐</button></div></header>
-<nav class="reader-navigation" aria-label="Main navigation"><div class="wrap"><a href="index.html#overview">Harness overview</a><a href="index.html#methods" aria-current="page">Studies &amp; tests</a><a href="index.html#harness">Case explorer</a></div></nav><main id="main" class="wrap workflow-study training-study" tabindex="-1">
-<header><p class="eyebrow">INTERVIEW LEARNING / MATCHED DEVELOPMENT COMPARISON / 25 NOV 2026</p>
-<h1>AI-rated speech improves.<br>Native actions remain unresolved.</h1>
-<p>The first Qwen3.5-9B QLoRA epoch is complete. Reference prediction improves across all six source families, and an existing blinded AI assessment prefers the trained output in 65 of 104 development pairs, versus 26 for the base. Repetition and native output-format failures remain concerns; these results do not establish live or human-rated interview quality.</p>
-<div class="training-kpis"><div><strong>24.92%</strong><span>lower mean per-example dev NLL</span></div><div><strong>218 / 218</strong><span>updates; 3,482 train examples once</span></div><div><strong>0 / 55</strong><span>schema-valid native free generations</span></div></div>
-<p class="training-note">Training completed 18 Nov 2026; saved results independently recomputed 25 Nov 2026. Dates use America/Halifax. The 381-example test set remains unevaluated; the production Harness stays frozen.</p>
-<nav class="training-local-nav" aria-label="Study sections"><a href="#comparison">Reference prediction</a><a href="#ai-review">Blinded AI assessment</a><a href="#generation">Generated responses</a><a href="#failures">Failures and recovery</a><a href="#limits">Limits</a><a href="#evidence">Evidence</a></nav></header>
-<section id="method"><h2>What changed, and what stayed matched</h2>
-<p>The question is whether one supervised epoch improves prediction and generation of interview continuations. The baseline is the same frozen Qwen3.5-9B model with its adapter disabled. The candidate enables the trained LoRA adapter; this is a weight-training comparison, not evidence that a Harness mechanism improved.</p>
-<p>All checkpoints score the same 404 development examples, 202 conversation groups and 12,515 supervised target tokens. IDs, order, source, group, profile and target-token counts match. Step 218 was selected over step 109 by the predefined mean per-example development negative log likelihood (NLL). Lower NLL means better prediction of the recorded reference wording.</p>
-<p>The corpus combines quoted-context continuations with native Harness prompts. The native profile supervises only the human speech inside <code>message</code>; the JSON wrapper, action decision and EOS receive no loss. Its 475 train examples and 55 dev examples do not teach a complete Actor action contract.</p>
-</section>
-<section id="comparison"><h2>Most of the reference gain arrives in the first half</h2><div class="training-table" tabindex="0" role="region" aria-label="Same 404 development examples at every checkpoint"><table><caption>Same 404 development examples at every checkpoint</caption><thead><tr><th scope="col">Metric (lower is better)</th><th scope="col">Base · step 0</th><th scope="col">Step 109</th><th scope="col">Step 218</th></tr></thead><tbody><tr><th scope="row">Mean per-example NLL (selection metric)</th><td>2.6117</td><td>1.9743</td><td>1.9610</td></tr><tr><th scope="row">Token-weighted NLL</th><td>2.5101</td><td>2.0384</td><td>2.0244</td></tr><tr><th scope="row">Mean per-conversation NLL</th><td>2.6675</td><td>2.0144</td><td>2.0025</td></tr><tr><th scope="row">Equal-source mean per-conversation NLL</th><td>2.6869</td><td>2.0402</td><td>2.0270</td></tr></tbody></table></div>
-<p class="training-takeaway">Base to step 218: <strong>24.92% lower</strong> mean per-example NLL, with 401/404 examples improving and 3 worsening. Step 109 to step 218: only <strong>0.67% further reduction</strong>, with 292 improving and 112 worsening. Later training adds a small average gain rather than uniform progress.</p>
-<div class="training-table" tabindex="0" role="region" aria-label="Per-source mean per-example NLL"><table><caption>Per-source mean per-example NLL</caption><thead><tr><th scope="col">Source label</th><th scope="col">Examples</th><th scope="col">Groups</th><th scope="col">Base NLL</th><th scope="col">Step 109</th><th scope="col">Step 218</th></tr></thead><tbody><tr><th scope="row">annomi</th><td>71</td><td>10</td><td>2.4950</td><td>1.8168</td><td>1.8017</td></tr><tr><th scope="row">bath</th><td>20</td><td>2</td><td>2.5054</td><td>1.9830</td><td>1.9659</td></tr><tr><th scope="row">fed</th><td>4</td><td>1</td><td>3.0398</td><td>2.3698</td><td>2.3599</td></tr><tr><th scope="row">news</th><td>76</td><td>26</td><td>2.8356</td><td>2.1624</td><td>2.1500</td></tr><tr><th scope="row">rring</th><td>73</td><td>3</td><td>2.4199</td><td>1.8513</td><td>1.8365</td></tr><tr><th scope="row">uk</th><td>160</td><td>160</td><td>2.6473</td><td>1.9999</td><td>1.9880</td></tr></tbody></table></div><div class="training-table" tabindex="0" role="region" aria-label="Both loss profiles improve on development references"><table><caption>Both loss profiles improve on development references</caption><thead><tr><th scope="col">Training / evaluation profile</th><th scope="col">Examples</th><th scope="col">Base NLL</th><th scope="col">Step 109</th><th scope="col">Step 218</th></tr></thead><tbody><tr><th scope="row">Native Harness message only</th><td>55</td><td>2.5642</td><td>1.9419</td><td>1.9217</td></tr><tr><th scope="row">Quoted-context continuation + EOS</th><td>349</td><td>2.6192</td><td>1.9794</td><td>1.9672</td></tr></tbody></table></div>
-<details><summary>Exploratory uncertainty and weighting</summary><p>Paired source-stratified cluster bootstrap, 2,000 replicates with seed 20261116: the 95% interval for the step-218 minus base per-example NLL difference is [-0.6993, -0.6051]; for step 218 minus step 109 it is [-0.0173, -0.0094]. Negative differences favor the later checkpoint.</p><p>These are descriptive intervals on the development set used for selection, not independent test estimates. UK supplies 160 of 202 groups; Fed has only one, Bath two and RRING three. The intervals do not correct for checkpoint selection or multiple diagnostic slices.</p></details>
-</section>
-<section id="ai-review"><h2>Blinded AI review supports better single-turn speech</h2>
-<p>The review was completed on 18 November and rechecked on 25 November. Each of 104 preselected pairs received two anonymous AI assessments (208 primary reviews); 34 disagreements received a third assessment. Model identity, human reference and other reviewers’ judgments were hidden. Output style can still reveal the arm, and all assessors come from the same assistant family.</p>
-<div class="training-table" tabindex="0" role="region" aria-label="104 preselected development pairs across 56 conversation groups"><table><caption>104 preselected development pairs across 56 conversation groups</caption><thead><tr><th scope="col">Final AI choice</th><th scope="col">Cases (all 104 retained)</th></tr></thead><tbody><tr><th scope="row">Step 218 preferred</th><td>65</td></tr><tr><th scope="row">Base preferred</th><td>26</td></tr><tr><th scope="row">Both acceptable / tie</th><td>8</td></tr><tr><th scope="row">Both poor</th><td>1</td></tr><tr><th scope="row">Unresolved</th><td>4</td></tr><tr><th scope="row">Unable to judge</th><td>0</td></tr></tbody></table></div><div class="training-table" tabindex="0" role="region" aria-label="Means from the two primary AI assessments"><table><caption>Means from the two primary AI assessments</caption><thead><tr><th scope="col">Dimension (0–2, higher is better)</th><th scope="col">Base</th><th scope="col">Step 218</th><th scope="col">Difference</th></tr></thead><tbody><tr><th scope="row">Current intent</th><td>1.6106</td><td>1.7308</td><td>+0.1202</td></tr><tr><th scope="row">Grounding / attribution</th><td>1.3221</td><td>1.8702</td><td>+0.5481</td></tr><tr><th scope="row">Nonredundancy</th><td>1.6250</td><td>1.6346</td><td>+0.0096</td></tr><tr><th scope="row">Next-move quality</th><td>1.1394</td><td>1.5673</td><td>+0.4279</td></tr><tr><th scope="row">Naturalness</th><td>1.0048</td><td>1.6298</td><td>+0.6250</td></tr></tbody></table></div>
-<p>Final preference uses majority choice; four unresolved cases stay in the denominator. Dimension means use the two primary reviewers where both could score the dimension. Scores are 0 for a clear failure, 1 for partial success and 2 for good performance.</p>
-<p class="training-takeaway">The strongest measured speech gains are naturalness, grounding and next-move quality. Nonredundancy changes only from 1.6250 to 1.6346; its difference interval includes zero. AI reviewers flag ineffective repetition in 11/104 base replies and 14/104 trained replies. These semantic flags differ from the exact duplicate-output diagnostic below.</p>
-<p>This is evidence of better AI-assessed single-turn speech on a selected development subset. It does not establish reliable native JSON actions, human preference, sustained multi-turn completion or independent test performance.</p>
-<details><summary>AI assessment limits</summary><ul><li>Fixed 104-case development subset; the same development split also selected the checkpoint.</li><li>Two anonymous AI assessments per case, with 34 third assessments for disagreement; no human ratings.</li><li>Model identity, human reference and other reviewers were hidden in packets, but output style may reveal the arm.</li><li>Reviewers are contexts from the same assistant family; judgments can be correlated.</li><li>Single-turn wording and next-move judgments do not establish native action validity, long-term completion or live user preference.</li><li>Unresolved cases and ties remain in the 104-case denominator; one source has one conversation group.</li><li>No new model inference or training; the 381-example test set remains untouched.</li></ul></details>
-</section>
-<section id="generation"><h2>Shorter outputs, with unresolved native format</h2>
-<p>The saved 18 November comparison uses the same 404 prompts in both arms, free greedy decoding, thinking disabled and a 256-token output cap. Its 808 outputs were recorded before this audit; no new model calls were made for the 25 November reanalysis.</p>
-<div class="training-table" tabindex="0" role="region" aria-label="404 matched prompts per arm; 808 recorded outputs"><table><caption>404 matched prompts per arm; 808 recorded outputs</caption><thead><tr><th scope="col">Recorded generation diagnostic</th><th scope="col">Base</th><th scope="col">Step 218</th></tr></thead><tbody><tr><th scope="row">Median output tokens</th><td>74.5</td><td>13</td></tr><tr><th scope="row">Output tokens, total</th><td>35109</td><td>7116</td></tr><tr><th scope="row">Outputs reaching the 256-token cap</th><td>9</td><td>3</td></tr><tr><th scope="row">Outputs with a repeated eight-token sequence</th><td>1</td><td>3</td></tr><tr><th scope="row">Cases sharing an identical nonempty output within arm</th><td>11</td><td>21</td></tr><tr><th scope="row">Schema-valid native outputs (55 native cases)</th><td>3/55</td><td>0/55</td></tr></tbody></table></div>
-<p>Shorter replies and fewer capped outputs are measurable changes, but do not establish relevance, completeness or better interviewing. A repeated eight-token sequence means an eight-token window occurs at least three times in one output. Repeated-output counts include all cases sharing the same nonempty output within an arm.</p>
-<p class="training-takeaway">Native schema validity falls from 3/55 to 0/55 under free decoding. Neither arm demonstrates a reliable native Actor interface. Because this training masked the wrapper and decisions, the result does not measure success under structured decoding, and it does not establish a causal mechanism for the failures.</p>
-</section>
-<section id="failures"><h2>Completed recovery, preserved failures</h2>
-<p>Earlier attempts were interrupted by a Windows restart and native-process / host instability. One parent run reached step 218 but crashed during final development scoring, after 225 of 404 examples. The final run resumed from the step-200 recovery checkpoint, completed the remaining updates, evaluated all 404 dev examples and saved the selected step-218 adapter. Those abandoned attempts are retained locally; the earlier host instability remains unresolved.</p>
-<p>The generation comparison also retained an initial backend-policy ordering error, then completed the locked comparison. Completion and artifact consistency establish execution, not successful interview answers.</p>
-</section>
-<section id="limits"><h2>What this result supports</h2>
-<p>The demonstrated finding is improved development-reference prediction with diminishing late gains and favorable AI-assessed single-turn speech. Free-generation repetition and native action failures remain unresolved. The trained checkpoint is not promoted into the frozen Harness. Independent test evaluation, human preference assessment and live multi-turn testing are still needed.</p><ul><li>Development split used for checkpoint selection; not an independent test-set estimate. No new model inference or training.</li><li>NLL measures prediction of observed reference speech, not interview decision quality or human preference.</li><li>Source-stratified cluster bootstrap retains paired rows; UK supplies 160/202 groups. Fed has one group; its stratum interval is omitted, while overall intervals condition on that observed group. Bath has two groups and RRING three.</li><li>Bootstrap intervals are descriptive reanalysis of selected development results and do not adjust for checkpoint selection or multiple diagnostic slices.</li><li>Native speech-only training masked the JSON wrapper, decisions and EOS. Free greedy JSON validity is 3/55 before and 0/55 after; structured decoding and online Harness behavior are untested.</li><li>Shorter outputs and fewer capped outputs do not alone prove better answers; repeated outputs and repeated eight-grams increased.</li><li>No 381-case test evaluation or human A/B ratings; no production Harness promotion.</li></ul>
-</section>
-<section id="evidence"><h2>Verified aggregates and supporting records</h2>
-<p>The 25 November artifact audit passed, and five executor tests passed. These are engineering checks, separate from the model results above. The reanalysis additionally verified:</p><ul><li>404 unique IDs at each step</li><li>identical paired IDs, order, profile, group, source and target-token count</li><li>all recorded aggregate NLL metrics recomputed</li><li>selected checkpoint recomputed</li><li>808 generation rows paired to identical input hashes</li><li>original generation artifact hashes verified</li><li>generation counts, stops, repetition and profile/source summaries recomputed</li></ul>
-<p><a href="data/interview-training/summary.json">Download the likelihood and generation aggregates</a> · <a href="data/interview-training/ai-blind-review.json">Download the AI assessment aggregates</a> · <a href="data/interview-training/publication-validation.json">Download the publication validation record</a></p>
-<p>Raw human transcripts, prompts, per-case outputs and identifiers remain in the local research package. This page exports aggregate results only. Earlier <a href="human-interview-data.html">news-interview collection</a>, <a href="interview-expansion.html">multidomain collection</a> and the <a href="vista-live-study.html">frozen Harness demonstration</a> remain available as historical milestones.</p>
-</section></main></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Interview training results · Conversation Agent Research</title>
+  <meta name="description" content="Measured interview-response training gains and their limits: a matched development comparison, blinded AI assessment, and unresolved native actions.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header site-shell">
+    <a class="wordmark" href="index.html" aria-label="Conversation Agent Research home"><span class="mark" aria-hidden="true">c<span>·</span>a</span><span>Conversation Agent<span class="wordmark-sub">Research by Xiang Li</span></span></a>
+    <div class="header-controls">
+      <nav class="primary-nav" aria-label="Main navigation"><a href="index.html">Overview</a><a href="interview-training.html#interview-training" aria-current="page">Results</a></nav>
+      <button class="theme-toggle" type="button" data-theme-toggle hidden>Dark theme</button>
+    </div>
+  </header>
+  <main class="page-main site-shell result-page" id="main" tabindex="-1">
+    <header class="article-header" id="interview-training">
+      <p class="eyebrow">MEASURED DEVELOPMENT RESULT · 25 NOVEMBER 2026</p>
+      <h1>Better interview replies.<br>Unresolved agent actions.</h1>
+      <p class="lead">One supervised training epoch improves AI-assessed single-turn speech. The same model still fails to produce valid native actions. This is a development result, with no independent test or human preference evidence.</p>
+    </header>
+
+    <section class="result-section" id="ai-review" aria-labelledby="speech-title">
+      <h2 id="speech-title">What improved</h2>
+      <p>In a blinded AI comparison of 104 saved reply pairs from 56 conversation groups, the trained model was preferred in <strong>65 pairs</strong> and the base model in <strong>26</strong>. Naturalness, grounding and next-move scores improved. Repetition remained a weakness.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="All 104 AI preference outcomes">
+        <table class="results-table"><caption>All 104 development pairs, including ties and unresolved cases</caption><thead><tr><th scope="col">AI assessment</th><th scope="col">Pairs</th></tr></thead><tbody>
+          <tr><th scope="row">Trained model preferred</th><td>65</td></tr><tr><th scope="row">Base model preferred</th><td>26</td></tr><tr><th scope="row">Tie / both acceptable</th><td>8</td></tr><tr><th scope="row">Both poor</th><td>1</td></tr><tr><th scope="row">Unresolved</th><td>4</td></tr>
+        </tbody></table>
+      </div>
+      <p class="result-note">Two anonymous AI assessments per pair, with a third for 34 disagreements. Model identity, human reference and other reviewers’ judgments were hidden; output style may still reveal the model. Reviewers come from the same assistant family. There were <strong>zero human raters</strong>.</p>
+    </section>
+
+    <section class="result-section" id="generation" aria-labelledby="limits-title">
+      <h2 id="limits-title">What did not improve</h2>
+      <p>Native action validity fell from <strong>3/55 to 0/55</strong>. Training supervised the speech inside the <code>message</code> field, while masking the JSON wrapper, action decision and end-of-sequence token. Better speech prediction did not teach a complete action contract.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Matched generation outcomes">
+        <table class="results-table"><caption>Same 404 prompts per model; greedy decoding, thinking disabled, 256-token cap</caption><thead><tr><th scope="col">Recorded outcome</th><th scope="col">Base</th><th scope="col">Trained</th></tr></thead><tbody>
+          <tr><th scope="row">Valid native outputs</th><td>3/55</td><td>0/55</td></tr>
+          <tr><th scope="row">Cases sharing an identical nonempty reply</th><td>11/404</td><td>21/404</td></tr>
+          <tr><th scope="row">Outputs with a repeated eight-token sequence</th><td>1/404</td><td>3/404</td></tr>
+          <tr><th scope="row">Median output tokens</th><td>74.5</td><td>13</td></tr>
+        </tbody></table>
+      </div>
+      <p>AI reviewers separately flagged ineffective repetition in 11/104 base replies and 14/104 trained replies. Shorter outputs are not evidence of better assistance. Live multi-turn completion, structured decoding and human preference remain untested.</p>
+    </section>
+
+    <section class="result-section" id="comparison" aria-labelledby="comparison-title">
+      <h2 id="comparison-title">The matched comparison</h2>
+      <p>The baseline is Qwen3.5-9B with its adapter disabled. The candidate uses a QLoRA adapter trained once on 3,482 examples over 218 updates. This changes model weights; it does not demonstrate a Harness improvement.</p>
+      <p>Each checkpoint was scored on the same 404 development examples, 202 conversation groups and 12,515 supervised target tokens. Mean per-example negative log likelihood (NLL, lower is better) selected the checkpoint. The selected development split is also the source of the AI-review subset.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Reference prediction at matched checkpoints">
+        <table class="results-table"><caption>Prediction of recorded reference wording</caption><thead><tr><th scope="col">Checkpoint</th><th scope="col">Mean per-example NLL</th></tr></thead><tbody>
+          <tr><th scope="row">Base</th><td>2.6117</td></tr><tr><th scope="row">Step 109</th><td>1.9743</td></tr><tr><th scope="row">Step 218</th><td>1.9610</td></tr>
+        </tbody></table>
+      </div>
+      <p>Base to step 218: <strong>24.92% lower NLL</strong>, with 401/404 examples improving and 3 worsening. The second half adds only <strong>0.67%</strong>, with 292 improving and 112 worsening. These measurements describe reference prediction, not successful tool use.</p>
+      <details><summary>Selection, uncertainty and coverage</summary>
+        <p>The development set was used to select the checkpoint. Source-stratified cluster intervals are descriptive and do not correct for selection or multiple diagnostic slices. UK contributes 160 of 202 groups; Fed has one, Bath two and RRING three. The separate 381-example test set remains unevaluated.</p>
+        <p>The corpus mixes quoted-context continuations with native Harness prompts. The native profile contains 475 training examples and 55 development examples with speech-only supervision. The two profiles must not be interpreted as equivalent action training.</p>
+      </details>
+      <details id="failures"><summary>Training interruptions and remaining limitations</summary>
+        <p>Earlier attempts were interrupted; completion of the final epoch does not resolve the recorded host instability. Saved outputs and scoring were reanalysed without new training or model inference. The trained checkpoint has not been promoted to the production Harness.</p>
+        <p>The 104-pair AI assessment is a fixed development subset. Its reviewers may make correlated judgments, and single-turn next-move ratings do not establish sustained task completion. Ties, unresolved cases, repetition and invalid actions remain part of this result.</p>
+      </details>
+    </section>
+
+    <section class="result-section" id="evidence" aria-labelledby="evidence-title">
+      <h2 id="evidence-title">Check the evidence</h2>
+      <p>Training and generation were completed on 18 November 2026; the saved aggregates were rechecked on 25 November. Dates use America/Halifax. The downloads retain all measured source and profile slices, limitations and source hashes.</p>
+      <ul class="evidence-links"><li><a href="data/interview-training/summary.json" download>Likelihood and generation aggregates (JSON)</a></li><li><a href="data/interview-training/ai-blind-review.json" download>Blinded AI assessment aggregates (JSON)</a></li></ul>
+      <p class="result-note">Raw human transcripts, prompts, individual outputs and identifiers stay in the local research records.</p>
+    </section>
+  </main>
+  <footer class="site-footer site-shell"><span><strong>Xiang Li</strong> · Conversation Agent Research</span><a href="index.html">Back to overview</a></footer>
+</body>
+</html>

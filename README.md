@@ -1,52 +1,25 @@
 # Conversation Agent Research
 
-Research website by Xiang Li, with harness architecture diagrams, recorded-run
-dashboards, studies, limitations, and downloadable evidence.
+Research website by Xiang Li.
 
 **Website:** https://clsrwalker.github.io/conversation-agent-research/
 
-## What works online
+The site has two reading pages: Overview and Results. The retained interview
+training comparison includes measured speech gains, native-action failures and
+AI-development-review limits. Earlier research records remain in the local
+research workspace and source history; they are no longer public update pages.
 
-The overview, interactive diagrams, historical dashboards, case explorer, study
-pages, and existing evidence downloads are static files included in this
-repository. They work without the original experiment environment or a model
-server. The website does not start model runs or receive new local runs.
+The static files work without a model server. The private Harness Lab is a
+separate application and requires the owner's private connection. This site
+does not start models, run experiments or provide a live execution dashboard.
 
-The Harness Test Bench and live monitor are separate applications on the Windows
-model computer. **Open Harness Lab** opens the project's configured private
-Tailscale HTTPS endpoint directly, with no address entry or browser setup. Both
-devices must be connected to the owner's Tailscale account, and the Windows Lab
-must be running with private remote access configured. The direct link does not
-make the Lab public. GitHub Pages does not host Python, Ollama, or the agent
-execution service. Recorded runs remain available online.
+GitHub Pages publishes branch `main`, folder `/ (root)`, with `.nojekyll`.
+The maintained source is `sites/conversation-agent-research/` in the research
+project. Build there with `python build_site.py`, then export with
+`python scripts/publication/export_github_pages.py` from the project root.
+Review and push this independent checkout. The exporter does not push or delete
+stale files automatically. Preserve `.git` and review removals against the
+previous managed-file hashes before updating `.github-pages-export.json`.
 
-## Publish and update
-
-In this repository's **Settings → Pages**, select **Deploy from a branch**,
-branch **main**, and folder **/ (root)**. Keep `index.html`, `.nojekyll`, and the
-other exported files at the repository root. Subsequent pushes to `main`
-automatically update the Pages site through GitHub's Pages deployment.
-
-This repository contains the already exported website. CI does not need to
-rebuild research evidence or install the original experiment environment.
-
-The maintained website source belongs to the parent research project at
-`sites/conversation-agent-research/`. To refresh this publication checkout from
-that project, run:
-
-```sh
-python scripts/publication/export_github_pages.py
-```
-
-The default destination is
-`output/publications/github-pages/conversation-agent-research`. Use
-`--destination` for another checkout. Review the exported changes, then commit
-and push from the publication checkout. The export preserves `.git`, does not
-push, and refuses to overwrite unrelated or locally edited files. It also
-refuses stale managed files instead of silently deleting them.
-
-The exporter copies `sites/conversation-agent-research/dist/`, including its
-existing downloads, and records relative filenames and hashes in
-`.github-pages-export.json`. Local absolute paths are not exported. Research
-evidence must be regenerated and reviewed in the parent project before export;
-this publication copy does not replace the original logs or frozen results.
+The publication contains only the curated static output and two aggregate
+downloads. Raw transcripts, prompts and individual model outputs stay local.
