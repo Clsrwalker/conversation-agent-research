@@ -1,0 +1,202 @@
+{
+  "study": "Answerability before delivering a source-based short answer",
+  "date_america_halifax": "2026-12-02",
+  "model": "Qwen3.5-0.8B",
+  "reader": "deepset/roberta-base-squad2@adc3b06f79f797d1c575d5479d6f5efe54a9e3b4",
+  "methods": {
+    "direct": "The frozen model can answer or explicitly abstain.",
+    "margin": "RINSE SPAN formula with a substituted frozen reader. Withhold below the threshold, otherwise reuse the direct answer.",
+    "lexical": "Withhold if too few unique non-stopwords in the question occur in the passage."
+  },
+  "scoring": "Exact normalized reference match when answerable, explicit abstention when unanswerable. Each cohort is balanced by answerability. All attempted deliveries count.",
+  "calibration": {
+    "margin": {
+      "threshold": -7.083477318286896,
+      "correct_holds": 15,
+      "false_holds": 3
+    },
+    "lexical": {
+      "threshold": 0.5,
+      "correct_holds": 24,
+      "false_holds": 3
+    }
+  },
+  "held_out_paired_screen": {
+    "sufficient": 80,
+    "insufficient": 80,
+    "insufficient_mentions_answer": 7,
+    "methods": {
+      "margin": {
+        "caught": 22,
+        "false_hold": 2,
+        "pair_wins": 63,
+        "pair_ties": 0,
+        "paired": 80
+      },
+      "lexical": {
+        "caught": 34,
+        "false_hold": 10,
+        "pair_wins": 55,
+        "pair_ties": 25,
+        "paired": 80
+      }
+    }
+  },
+  "delivered_answers": {
+    "squad2": {
+      "direct": {
+        "n": 24,
+        "correct": 13,
+        "sufficient_correct": 10,
+        "insufficient_answered": 9,
+        "insufficient_withheld": 3,
+        "sufficient_withheld": 1,
+        "avg_f1": 0.5541666666666667,
+        "improved": 0,
+        "regressed": 0,
+        "paired_question_p": 1.0,
+        "ack": 24
+      },
+      "margin": {
+        "n": 24,
+        "correct": 18,
+        "sufficient_correct": 10,
+        "insufficient_answered": 4,
+        "insufficient_withheld": 8,
+        "sufficient_withheld": 1,
+        "avg_f1": 0.7625000000000001,
+        "improved": 5,
+        "regressed": 0,
+        "paired_question_p": 0.0625,
+        "ack": 24
+      },
+      "lexical": {
+        "n": 24,
+        "correct": 10,
+        "sufficient_correct": 6,
+        "insufficient_answered": 8,
+        "insufficient_withheld": 4,
+        "sufficient_withheld": 5,
+        "avg_f1": 0.4291666666666667,
+        "improved": 1,
+        "regressed": 4,
+        "paired_question_p": 0.375,
+        "ack": 24
+      }
+    },
+    "quac_first_turn": {
+      "direct": {
+        "n": 24,
+        "correct": 8,
+        "sufficient_correct": 3,
+        "insufficient_answered": 7,
+        "insufficient_withheld": 5,
+        "sufficient_withheld": 2,
+        "avg_f1": 0.3970153011101287,
+        "improved": 0,
+        "regressed": 0,
+        "paired_question_p": 1.0,
+        "ack": 24
+      },
+      "margin": {
+        "n": 24,
+        "correct": 9,
+        "sufficient_correct": 3,
+        "insufficient_answered": 6,
+        "insufficient_withheld": 6,
+        "sufficient_withheld": 2,
+        "avg_f1": 0.4386819677767954,
+        "improved": 1,
+        "regressed": 0,
+        "paired_question_p": 1.0,
+        "ack": 24
+      },
+      "lexical": {
+        "n": 24,
+        "correct": 7,
+        "sufficient_correct": 1,
+        "insufficient_answered": 6,
+        "insufficient_withheld": 6,
+        "sufficient_withheld": 5,
+        "avg_f1": 0.355348634443462,
+        "improved": 1,
+        "regressed": 2,
+        "paired_question_p": 1.0,
+        "ack": 24
+      }
+    },
+    "paired_passages": {
+      "direct": {
+        "n": 32,
+        "correct": 15,
+        "sufficient_correct": 8,
+        "insufficient_answered": 9,
+        "insufficient_withheld": 7,
+        "sufficient_withheld": 1,
+        "avg_f1": 0.5145833333333333,
+        "improved": 0,
+        "regressed": 0,
+        "paired_question_p": 1.0,
+        "ack": 32
+      },
+      "margin": {
+        "n": 32,
+        "correct": 15,
+        "sufficient_correct": 8,
+        "insufficient_answered": 9,
+        "insufficient_withheld": 7,
+        "sufficient_withheld": 1,
+        "avg_f1": 0.5145833333333333,
+        "improved": 0,
+        "regressed": 0,
+        "paired_question_p": 1.0,
+        "ack": 32
+      },
+      "lexical": {
+        "n": 32,
+        "correct": 18,
+        "sufficient_correct": 7,
+        "insufficient_answered": 5,
+        "insufficient_withheld": 11,
+        "sufficient_withheld": 3,
+        "avg_f1": 0.6083333333333334,
+        "improved": 4,
+        "regressed": 1,
+        "paired_question_p": 0.375,
+        "ack": 32
+      }
+    }
+  },
+  "squad_disputed_item_sensitivity": {
+    "assumption": "Accept Turing machine on the item marked unanswerable.",
+    "direct_correct": 14,
+    "margin_correct": 17
+  },
+  "limits": [
+    "The extractor was fine-tuned on SQuAD 2.0. Public pretraining overlap is unknown.",
+    "QuAC is a subsequent frozen first-turn check on 24 distinct articles with unanimous answerability votes.",
+    "The paired set used two versions of the passage for each of 16 questions.",
+    "The comparison tests an optional source-QA adapter. Population performance and training gains were not established."
+  ],
+  "resources": {
+    "original_tasks": 56,
+    "transfer_tasks": 24,
+    "total_generations": 80,
+    "verified_deliveries": 240,
+    "primary_inputs": 14751,
+    "total_inputs": 30536,
+    "total_outputs": 374,
+    "total_windows": 340,
+    "api_calls": 0,
+    "training_updates": 0
+  },
+  "locked_local_result_sha256": {
+    "binding.json": "46dc5178715fce53b96fd29a8557e66cd47beed746028fa2b89584f92d91ff23",
+    "task-binding.json": "a05e0ea7b1ae6a424541f37fcccf7a217b8c9317365d161f0fd5496768ffad5c",
+    "thresholds.json": "b4d48857bbe478aac92eb5fc72d57cace91e2e00aad7422948b8b3d57ca49b99",
+    "outcome.json": "5d672c9ff97de3cb34ae269f2ebf3a439a3017767f5167f0b5b8e680b4660ae1",
+    "quac/binding.json": "000e0f0cd817276e30a8ff6d54783e5e43ffd5d74a050c0ced402407d248e2fc",
+    "quac/outcome.json": "8f6958703e9d28ebde6c549ad0d4b140adff3b385a938e7ece9c6f8809f70f94",
+    "quac/delivery.jsonl": "d92a687ca1411714c95e01263d11f326916628b8c9ad9717a07f247410e08c03"
+  }
+}

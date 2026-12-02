@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Results · Conversation Agent Research</title>
-  <meta name="description" content="Matched task results for document selection and interview-response training, with baselines, limitations and downloadable evidence.">
+  <meta name="description" content="How evidence checks, source selection and interview training affected answers on matched tasks.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="site.css">
   <script src="site.js" defer></script>
@@ -19,6 +19,28 @@
   </header>
   <main class="page-main site-shell result-page" id="main" tabindex="-1">
     <header class="article-header"><h1>Research results</h1></header>
+    <section class="result-section" id="evidence-check" aria-labelledby="evidence-check-title">
+      <p class="eyebrow">Source-based answers · 2 December 2026</p>
+      <h2 id="evidence-check-title">When did checking the passage prevent a wrong answer?</h2>
+      <p>A frozen Qwen3.5-0.8B could already say the passage gave too little information. We added a separate reader that scores how strongly the best passage excerpt supports an answer. With weak support, the Harness reports insufficient evidence. Otherwise it delivers the same model answer. A simple word-overlap rule provided a second comparison.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Correct answers or justified abstentions on three matched samples">
+        <table class="results-table"><caption>Correct deliveries under the same questions, passages and scoring</caption>
+          <thead><tr><th scope="col">Question set</th><th scope="col">Model alone</th><th scope="col">Excerpt check</th><th scope="col">Word overlap</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">SQuAD 2.0</th><td>13/24</td><td>18/24</td><td>10/24</td></tr>
+            <tr><th scope="row">QuAC first turns</th><td>8/24</td><td>9/24</td><td>7/24</td></tr>
+            <tr><th scope="row">Paired passages</th><td>15/32</td><td>15/32</td><td>18/32</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>All six gains from the excerpt check came from withholding answers to questions marked unanswerable. On QuAC, for example, the question asked about 2006. The model copied a section heading spanning three years, while the passage described events in 2007. The check caught that error. It still let through six unsupported answers in the same set.</p>
+      <p>The excerpt reader was trained on SQuAD 2.0. One of the five SQuAD gains has a debatable label. Accepting the original answer on that item would reduce the gain to three. The separate QuAC check gained one, and the word-overlap rule did best on the paired passages.</p>
+      <details><summary>Method, sampling and scoring</summary>
+        <p>We implemented RINSE’s SPAN formula with a frozen deepset RoBERTa reader. It compares the highest-scoring answer excerpt with the no-answer score. We fixed both rules’ thresholds on 48 separate calibration questions. The other two RINSE signals were outside this comparison.</p>
+        <p>SQuAD and QuAC each contributed 12 answerable and 12 unanswerable questions from 24 articles. The paired set used 16 held-out questions, each with two versions of its evidence. The benchmark counted an exact reference match on answerable items and an explicit abstention on unanswerable items. QuAC was selected for follow-up after the first two results. These small samples leave the size of any future gain uncertain.</p>
+      </details>
+      <ul class="evidence-links"><li><a href="data/evidence-check/summary.json" download>Three matched results and scoring details (JSON)</a></li><li><a href="https://arxiv.org/abs/2609.37469">RINSE paper</a></li><li><a href="https://aclanthology.org/D18-1241/">QuAC data collection</a></li></ul>
+    </section>
     <section class="result-section" id="source-selection" aria-labelledby="selection-title">
       <p class="eyebrow">Harness · 2 December 2026</p>
       <h2 id="selection-title">Selecting two sources helped a small model answer two questions</h2>
@@ -37,7 +59,7 @@
     <header class="article-header" id="interview-training">
       <p class="eyebrow">MEASURED DEVELOPMENT RESULT · 25 NOVEMBER 2026</p>
       <h2>Better interview replies.<br>Unresolved agent actions.</h2>
-      <p class="lead">One supervised training epoch improves AI-assessed single-turn speech. The same model still fails to produce valid native actions. This is a development result, with no independent test or human preference evidence.</p>
+      <p class="lead">AI reviewers preferred the trained model’s single-turn speech on a development set. Its native action outputs still failed format checks. A separate external test below examined the model’s choice of interview moves.</p>
     </header>
 
     <section class="result-section" id="ai-review" aria-labelledby="speech-title">
@@ -83,6 +105,7 @@
         <p>Earlier attempts were interrupted; completion of the final epoch does not resolve the recorded host instability. Saved outputs and scoring were reanalysed without new training or model inference. The trained checkpoint has not been promoted to the production Harness.</p>
         <p>The 104-pair AI assessment is a fixed development subset. Its reviewers may make correlated judgments, and single-turn next-move ratings do not establish sustained task completion. Ties, unresolved cases, repetition and invalid actions remain part of this result.</p>
       </details>
+      <p>On 12 later, separately screened InterviewBench questions, the base model submitted five correct choices in the required format and the trained model submitted two. Only three trained submissions were parseable. This small external check measured the next interview move. Human preference and live multi-turn performance remain open.</p>
     </section>
 
     <section class="result-section" id="evidence" aria-labelledby="evidence-title">
