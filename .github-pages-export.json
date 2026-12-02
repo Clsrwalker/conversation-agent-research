@@ -20,8 +20,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "ab739622e9a63c2bc34a0efdf785a3cc352df01d755caccca18b69b19dbe9f37",
-      "bytes": 1351
+      "sha256": "347c56c698c340d18f87b137d8c2a8c595ddb9c013847370802d425f54066c5e",
+      "bytes": 1254
     },
     {
       "path": "data/interview-training/ai-blind-review.json",
@@ -34,24 +34,29 @@
       "bytes": 29248
     },
     {
+      "path": "data/source-selection/summary.json",
+      "sha256": "2d4e92178bbf3e7f338a06da72a16c66a8a360dfe085d9b14ace23aedf80dab8",
+      "bytes": 4989
+    },
+    {
       "path": "favicon.svg",
       "sha256": "ed939a5c86f69f831e8482a772f17878ea4d06db053585abace6d0d7e8a6e9a4",
       "bytes": 344
     },
     {
       "path": "index.html",
-      "sha256": "c97601560109de5df6de3fc5a66c1bcfeb89833e1e83f2438251809b59b98429",
-      "bytes": 4530
+      "sha256": "cad567659522651c64d942e3a5289f6efdb45bbeb0375e262e013b68a61e7d3c",
+      "bytes": 5044
     },
     {
       "path": "interview-training.html",
-      "sha256": "30131ddbdc3638e9ce1db60abc0b594107c28bbe2ae68f229ecad02835a544f5",
-      "bytes": 8480
+      "sha256": "81ed3adad4d3075da425240d3f6a039028f4ae6e6cca6df0663b783248a0bafa",
+      "bytes": 10720
     },
     {
       "path": "site.css",
-      "sha256": "5146baa9eed2ea11f0cdb85f34aae733f7842e874885e636569ead6fc1b283a3",
-      "bytes": 9772
+      "sha256": "7ad98db16ab7f1a9d5a742203e2090748305e59735235948d34cd13adff7e7b1",
+      "bytes": 9922
     },
     {
       "path": "site.js",

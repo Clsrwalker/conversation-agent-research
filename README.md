@@ -4,10 +4,9 @@ Research website by Xiang Li.
 
 **Website:** https://clsrwalker.github.io/conversation-agent-research/
 
-The site has two reading pages: Overview and Results. The retained interview
-training comparison includes measured speech gains, native-action failures and
-AI-development-review limits. Earlier research records remain in the local
-research workspace and source history; they are no longer public update pages.
+The site has two reading pages, Overview and Results. Results presents a
+matched document-selection task comparison and the interview-training
+development comparison, with source data and the limitations of each.
 
 The static files work without a model server. The private Harness Lab is a
 separate application and requires the owner's private connection. This site

@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Interview training results · Conversation Agent Research</title>
-  <meta name="description" content="Measured interview-response training gains and their limits: a matched development comparison, blinded AI assessment, and unresolved native actions.">
+  <title>Results · Conversation Agent Research</title>
+  <meta name="description" content="Matched task results for document selection and interview-response training, with baselines, limitations and downloadable evidence.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="site.css">
   <script src="site.js" defer></script>
@@ -13,14 +13,30 @@
   <header class="site-header site-shell">
     <a class="wordmark" href="index.html" aria-label="Conversation Agent Research home"><span class="mark" aria-hidden="true">c<span>·</span>a</span><span>Conversation Agent<span class="wordmark-sub">Research by Xiang Li</span></span></a>
     <div class="header-controls">
-      <nav class="primary-nav" aria-label="Main navigation"><a href="index.html">Overview</a><a href="interview-training.html#interview-training" aria-current="page">Results</a></nav>
+      <nav class="primary-nav" aria-label="Main navigation"><a href="index.html">Overview</a><a href="interview-training.html" aria-current="page">Results</a></nav>
       <button class="theme-toggle" type="button" data-theme-toggle hidden>Dark theme</button>
     </div>
   </header>
   <main class="page-main site-shell result-page" id="main" tabindex="-1">
+    <header class="article-header"><h1>Research results</h1></header>
+    <section class="result-section" id="source-selection" aria-labelledby="selection-title">
+      <p class="eyebrow">Harness · 2 December 2026</p>
+      <h2 id="selection-title">Selecting two sources helped a small model answer two questions</h2>
+      <p>On six fresh HotpotQA questions, the Harness delivered the exact answer and cited both annotated sources on <strong>2 of 6</strong> when Jina Reranker v3.5 selected two articles. With every supplied article visible, the same frozen Qwen3.5-0.8B reader met that standard on <strong>0 of 6</strong>. Both conditions used the same decoder, instructions and output budget.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Six-question source selection comparison">
+        <table class="results-table"><caption>Six paired questions requiring evidence from two articles</caption><thead><tr><th scope="col">Outcome</th><th scope="col">All articles</th><th scope="col">Selected two</th></tr></thead><tbody>
+          <tr><th scope="row">All annotated evidence visible</th><td>6/6</td><td>4/6</td></tr>
+          <tr><th scope="row">Answer delivered to the local test client</th><td>5/6</td><td>6/6</td></tr>
+          <tr><th scope="row">Exact answer with the correct source set</th><td>0/6</td><td>2/6</td></tr>
+        </tbody></table>
+      </div>
+      <p>The two successful answers identified the series <em>Teen Titans Go!</em> and the actor William Powell. Selecting just two articles also hid necessary evidence on two other questions. Six pairs leave substantial uncertainty about the success rate on future tasks.</p>
+      <p>An earlier four-question screen produced one complete success with Jina and zero with either all articles or the top two from BM25 keyword retrieval. In a separate source-selection measure on 32 HotpotQA questions, Jina retained both annotated articles on 25 questions and BM25 on 9. These counts measure evidence availability. The reader received no additional training.</p>
+      <ul class="evidence-links"><li><a href="data/source-selection/summary.json" download>Results and paired outcomes (JSON)</a></li><li><a href="https://arxiv.org/abs/2607.18152">Jina Reranker v3.5 paper</a></li></ul>
+    </section>
     <header class="article-header" id="interview-training">
       <p class="eyebrow">MEASURED DEVELOPMENT RESULT · 25 NOVEMBER 2026</p>
-      <h1>Better interview replies.<br>Unresolved agent actions.</h1>
+      <h2>Better interview replies.<br>Unresolved agent actions.</h2>
       <p class="lead">One supervised training epoch improves AI-assessed single-turn speech. The same model still fails to produce valid native actions. This is a development result, with no independent test or human preference evidence.</p>
     </header>
 

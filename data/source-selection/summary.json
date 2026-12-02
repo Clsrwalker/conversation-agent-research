@@ -1,0 +1,182 @@
+{
+  "date_halifax": "2026-12-02",
+  "task": "Single-decision HotpotQA distractor questions, with original document order within each view.",
+  "reader": "Qwen3.5-0.8B, frozen; greedy XGrammar, 192 output tokens.",
+  "ranker": "jinaai/jina-reranker-v3.5",
+  "ranker_revision": "e8a93f33f0b22108f8c2364f8484ce3422552fbc",
+  "benchmark_revision": "1908d6afbbead072334abe2965f91bd2709910ab",
+  "definitions": {
+    "seen": "All annotated supporting sentences visible before the model decision",
+    "ack": "Result persisted and acknowledged by the local test client",
+    "answer_em": "Delivered answer passes official HotpotQA normalized exact match",
+    "titles_exact": "Delivered source titles equal the annotated set",
+    "joint": "All four preceding conditions hold"
+  },
+  "confirmation": {
+    "pairs": 6,
+    "full": {
+      "seen": 6,
+      "ack": 5,
+      "answer_em": 0,
+      "titles_exact": 0,
+      "joint": 0
+    },
+    "jina": {
+      "seen": 4,
+      "ack": 6,
+      "answer_em": 2,
+      "titles_exact": 4,
+      "joint": 2
+    },
+    "paired_outcomes": [
+      {
+        "pair": 1,
+        "full": {
+          "seen": true,
+          "ack": true,
+          "answer_em": false,
+          "titles_exact": false,
+          "joint": false
+        },
+        "jina": {
+          "seen": true,
+          "ack": true,
+          "answer_em": false,
+          "titles_exact": true,
+          "joint": false
+        }
+      },
+      {
+        "pair": 2,
+        "jina": {
+          "seen": true,
+          "ack": true,
+          "answer_em": true,
+          "titles_exact": true,
+          "joint": true
+        },
+        "full": {
+          "seen": true,
+          "ack": true,
+          "answer_em": false,
+          "titles_exact": false,
+          "joint": false
+        }
+      },
+      {
+        "pair": 3,
+        "full": {
+          "seen": true,
+          "ack": true,
+          "answer_em": false,
+          "titles_exact": false,
+          "joint": false
+        },
+        "jina": {
+          "seen": true,
+          "ack": true,
+          "answer_em": true,
+          "titles_exact": true,
+          "joint": true
+        }
+      },
+      {
+        "pair": 4,
+        "jina": {
+          "seen": true,
+          "ack": true,
+          "answer_em": false,
+          "titles_exact": true,
+          "joint": false
+        },
+        "full": {
+          "seen": true,
+          "ack": false,
+          "answer_em": false,
+          "titles_exact": false,
+          "joint": false
+        }
+      },
+      {
+        "pair": 5,
+        "full": {
+          "seen": true,
+          "ack": true,
+          "answer_em": false,
+          "titles_exact": false,
+          "joint": false
+        },
+        "jina": {
+          "seen": false,
+          "ack": true,
+          "answer_em": false,
+          "titles_exact": false,
+          "joint": false
+        }
+      },
+      {
+        "pair": 6,
+        "jina": {
+          "seen": false,
+          "ack": true,
+          "answer_em": false,
+          "titles_exact": false,
+          "joint": false
+        },
+        "full": {
+          "seen": true,
+          "ack": true,
+          "answer_em": false,
+          "titles_exact": false,
+          "joint": false
+        }
+      }
+    ]
+  },
+  "screen": {
+    "pairs": 4,
+    "outcomes": {
+      "full": {
+        "seen": 4,
+        "ack": 2,
+        "answer_em": 1,
+        "titles_exact": 0,
+        "joint": 0
+      },
+      "bm25": {
+        "seen": 2,
+        "ack": 2,
+        "answer_em": 0,
+        "titles_exact": 2,
+        "joint": 0
+      },
+      "jina": {
+        "seen": 4,
+        "ack": 4,
+        "answer_em": 1,
+        "titles_exact": 4,
+        "joint": 1
+      }
+    }
+  },
+  "source_selection": {
+    "dataset": "HotpotQA, 32 questions; includes the four screening questions, disjoint from the six confirmation questions",
+    "both_sources_in_top_two": {
+      "bm25": 9,
+      "jina": 25
+    }
+  },
+  "limits": [
+    "The six confirmation questions give an imprecise estimate of future task performance.",
+    "The fixed top-two view fits this two-source task and missed necessary evidence on two confirmation questions.",
+    "The benchmarks are public. Training exposure of pretrained components is unknown.",
+    "No training updates or human user study."
+  ],
+  "local_evidence_sha256": {
+    "PROTOCOL.md": "ff845f3b9dce268cad59b876163d28c56bb481c5437b9943e58f526522c7d0e5",
+    "summary.json": "362a6ba42d173d9ada5cf0d3a2999bde7b29fe22cb80518eebf94f90ee7aa5f5",
+    "delivery-scores.json": "49ad9cc2a2bd444df67c73058b46fa5c3ce380529ab7d975f85587c981a5a4a4",
+    "confirmation/PROTOCOL.md": "f388b46f506ddca361c68a116110715dbf9f229c4509dbfd5a71051518bb5d35",
+    "confirmation/scores.json": "980013e3d33b0229c0f539f8c21bd59212034609e81710ec013ecd36be54c274"
+  }
+}
