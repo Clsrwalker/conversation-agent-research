@@ -198,5 +198,241 @@
     "quac/binding.json": "000e0f0cd817276e30a8ff6d54783e5e43ffd5d74a050c0ced402407d248e2fc",
     "quac/outcome.json": "8f6958703e9d28ebde6c549ad0d4b140adff3b385a938e7ece9c6f8809f70f94",
     "quac/delivery.jsonl": "d92a687ca1411714c95e01263d11f326916628b8c9ad9717a07f247410e08c03"
+  },
+  "answer_verification_followup": {
+    "date_america_halifax": "2026-12-02",
+    "generator": "Frozen Qwen3.5-0.8B, one greedy short answer when the reader permits.",
+    "method": "Check the generated short answer with the frozen DeBERTa-v3-large-mnli-fever-anli-ling-wanli verifier. Present the passage and the question-answer hypothesis. Deliver the answer only if entailment is the most probable label. This adapts the GRAB-RAG hypothesis to the open-book candidate.",
+    "baseline": "Same generator, reader, excerpt-score threshold and task adapter, without answer verification.",
+    "scoring": "Normalized exact match to a human reference when evidence is sufficient; explicit abstention when insufficient. All local client deliveries included.",
+    "first": {
+      "squad": {
+        "native": {
+          "total": 16,
+          "correct": 8,
+          "correct_answer": 5,
+          "correct_abstention": 3,
+          "f1": 0.55,
+          "received": 16
+        },
+        "gate_native": {
+          "total": 16,
+          "correct": 11,
+          "correct_answer": 5,
+          "correct_abstention": 6,
+          "f1": 0.7375,
+          "received": 16
+        },
+        "gate_nli": {
+          "total": 16,
+          "correct": 13,
+          "correct_answer": 5,
+          "correct_abstention": 8,
+          "f1": 0.8625,
+          "received": 16
+        },
+        "gate_lettuce": {
+          "total": 16,
+          "correct": 11,
+          "correct_answer": 5,
+          "correct_abstention": 6,
+          "f1": 0.7375,
+          "received": 16
+        }
+      },
+      "quac": {
+        "native": {
+          "total": 16,
+          "correct": 5,
+          "correct_answer": 1,
+          "correct_abstention": 4,
+          "f1": 0.34375,
+          "received": 16
+        },
+        "gate_native": {
+          "total": 16,
+          "correct": 6,
+          "correct_answer": 1,
+          "correct_abstention": 5,
+          "f1": 0.40625,
+          "received": 16
+        },
+        "gate_nli": {
+          "total": 16,
+          "correct": 7,
+          "correct_answer": 1,
+          "correct_abstention": 6,
+          "f1": 0.46875,
+          "received": 16
+        },
+        "gate_lettuce": {
+          "total": 16,
+          "correct": 6,
+          "correct_answer": 1,
+          "correct_abstention": 5,
+          "f1": 0.40625,
+          "received": 16
+        }
+      },
+      "all": {
+        "native": {
+          "total": 32,
+          "correct": 13,
+          "correct_answer": 6,
+          "correct_abstention": 7,
+          "f1": 0.446875,
+          "received": 32
+        },
+        "gate_native": {
+          "total": 32,
+          "correct": 17,
+          "correct_answer": 6,
+          "correct_abstention": 11,
+          "f1": 0.571875,
+          "received": 32
+        },
+        "gate_nli": {
+          "total": 32,
+          "correct": 20,
+          "correct_answer": 6,
+          "correct_abstention": 14,
+          "f1": 0.665625,
+          "received": 32
+        },
+        "gate_lettuce": {
+          "total": 32,
+          "correct": 17,
+          "correct_answer": 6,
+          "correct_abstention": 11,
+          "f1": 0.571875,
+          "received": 32
+        }
+      }
+    },
+    "confirmation": {
+      "squad": {
+        "native": {
+          "total": 16,
+          "correct": 9,
+          "correct_answer": 6,
+          "correct_abstention": 3,
+          "f1": 0.61875,
+          "received": 16
+        },
+        "gate_native": {
+          "total": 16,
+          "correct": 12,
+          "correct_answer": 6,
+          "correct_abstention": 6,
+          "f1": 0.80625,
+          "received": 16
+        },
+        "gate_nli": {
+          "total": 16,
+          "correct": 13,
+          "correct_answer": 6,
+          "correct_abstention": 7,
+          "f1": 0.86875,
+          "received": 16
+        }
+      },
+      "quac": {
+        "native": {
+          "total": 16,
+          "correct": 5,
+          "correct_answer": 1,
+          "correct_abstention": 4,
+          "f1": 0.4138520622895623,
+          "received": 16
+        },
+        "gate_native": {
+          "total": 16,
+          "correct": 6,
+          "correct_answer": 1,
+          "correct_abstention": 5,
+          "f1": 0.4763520622895623,
+          "received": 16
+        },
+        "gate_nli": {
+          "total": 16,
+          "correct": 6,
+          "correct_answer": 1,
+          "correct_abstention": 5,
+          "f1": 0.4763520622895623,
+          "received": 16
+        }
+      },
+      "natural": {
+        "native": {
+          "total": 32,
+          "correct": 14,
+          "correct_answer": 7,
+          "correct_abstention": 7,
+          "f1": 0.5163010311447811,
+          "received": 32
+        },
+        "gate_native": {
+          "total": 32,
+          "correct": 18,
+          "correct_answer": 7,
+          "correct_abstention": 11,
+          "f1": 0.6413010311447811,
+          "received": 32
+        },
+        "gate_nli": {
+          "total": 32,
+          "correct": 19,
+          "correct_answer": 7,
+          "correct_abstention": 12,
+          "f1": 0.6725510311447811,
+          "received": 32
+        }
+      },
+      "paired": {
+        "native": {
+          "total": 16,
+          "correct": 2,
+          "correct_answer": 1,
+          "correct_abstention": 1,
+          "f1": 0.3666396103896104,
+          "received": 16
+        },
+        "gate_native": {
+          "total": 16,
+          "correct": 3,
+          "correct_answer": 1,
+          "correct_abstention": 2,
+          "f1": 0.4291396103896104,
+          "received": 16
+        },
+        "gate_nli": {
+          "total": 16,
+          "correct": 5,
+          "correct_answer": 1,
+          "correct_abstention": 4,
+          "f1": 0.5541396103896103,
+          "received": 16
+        }
+      }
+    },
+    "discordant_natural": {
+      "first": {
+        "up": 3,
+        "down": 0,
+        "p": 0.25
+      },
+      "confirmation": {
+        "up": 1,
+        "down": 0,
+        "p": 1.0
+      }
+    },
+    "limitations": [
+      "English extractive QA and first dialogue turns; half of each natural set had insufficient evidence. Unknown pretraining overlap.",
+      "On eight extra questions with paired passages, the official totals were 3/16 and 5/16. An allegedly insufficient passage gives the requested river branch, and another describes a plausible cause of rainforest loss. These two label-based gains do not establish improvement.",
+      "The token-level verifier tied the reader on the first 32 questions. Checking a closed-book guess rather than the generated answer had previously withheld a correct response. No training or user satisfaction result is inferred."
+    ],
+    "paper": "https://aclanthology.org/2026.aacl-long.153/",
+    "model_revision": "b3546ea6b0346eb6f8d5d68b13c7dc6d0376b3d7"
   }
 }
