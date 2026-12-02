@@ -434,5 +434,326 @@
     ],
     "paper": "https://aclanthology.org/2026.aacl-long.153/",
     "model_revision": "b3546ea6b0346eb6f8d5d68b13c7dc6d0376b3d7"
+  },
+  "dialogue_qa_reader": {
+    "date_america_halifax": "2026-12-02",
+    "parameters": 222903552,
+    "task": "Generate short answers from the supplied dialogue excerpt. Primary score is normalized exact match.",
+    "models": {
+      "parent": {
+        "model": "allenai/unifiedqa-t5-base",
+        "revision": "e72d6077d80b8a2e20e602c6ecf396e04f920746",
+        "weight_sha256": "1312d6995fd5a369b8724b7cda844273dacb4ad496b42d9535f5205675b020a2"
+      },
+      "specialist": {
+        "model": "Salesforce/qaconv-unifiedqa-t5-base",
+        "revision": "7f06c2ddf159ce02c82d19c6267852b4b007d13a",
+        "weight_sha256": "853f18253aefa7b75c172590527d95ee5272ed06e39a60573c7e40c2d33fe42b"
+      }
+    },
+    "runs": {
+      "locomo": {
+        "questions": 40,
+        "eos": {
+          "matched_models": {
+            "parent": {
+              "em": 4,
+              "f1": 0.32978715728715724,
+              "truncated": 31,
+              "delivered": 40,
+              "answerable_em": 4
+            },
+            "specialist": {
+              "em": 3,
+              "f1": 0.3604166666666667,
+              "truncated": 31,
+              "delivered": 40,
+              "answerable_em": 3
+            }
+          },
+          "gained": 1,
+          "lost": 2,
+          "paired_cluster_95": [
+            -0.1,
+            0.05
+          ]
+        },
+        "newline": {
+          "matched_models": {
+            "parent": {
+              "em": 4,
+              "f1": 0.34650793650793654,
+              "truncated": 32,
+              "delivered": 40,
+              "answerable_em": 4
+            },
+            "specialist": {
+              "em": 2,
+              "f1": 0.2994949494949495,
+              "truncated": 32,
+              "delivered": 40,
+              "answerable_em": 2
+            }
+          },
+          "gained": 0,
+          "lost": 2,
+          "paired_cluster_95": [
+            -0.125,
+            0.0
+          ]
+        },
+        "specialist_initial_eos_exact": 1
+      },
+      "val": {
+        "questions": 32,
+        "eos": {
+          "matched_models": {
+            "parent": {
+              "em": 8,
+              "f1": 0.3813244047619047,
+              "truncated": 0,
+              "delivered": 32,
+              "answerable_em": 8
+            },
+            "specialist": {
+              "em": 14,
+              "f1": 0.5638392857142858,
+              "truncated": 0,
+              "delivered": 32,
+              "answerable_em": 12
+            }
+          },
+          "gained": 7,
+          "lost": 1,
+          "paired_cluster_95": [
+            0.03125,
+            0.34375
+          ]
+        },
+        "newline": {
+          "matched_models": {
+            "parent": {
+              "em": 10,
+              "f1": 0.4502480158730159,
+              "truncated": 0,
+              "delivered": 32,
+              "answerable_em": 10
+            },
+            "specialist": {
+              "em": 12,
+              "f1": 0.5306051587301588,
+              "truncated": 0,
+              "delivered": 32,
+              "answerable_em": 11
+            }
+          },
+          "gained": 3,
+          "lost": 1,
+          "paired_cluster_95": [
+            -0.0625,
+            0.1875
+          ]
+        },
+        "specialist_initial_eos_exact": 0
+      },
+      "tst": {
+        "questions": 32,
+        "eos": {
+          "matched_models": {
+            "parent": {
+              "em": 15,
+              "f1": 0.5708333333333333,
+              "truncated": 0,
+              "delivered": 32,
+              "answerable_em": 15
+            },
+            "specialist": {
+              "em": 20,
+              "f1": 0.6552083333333334,
+              "truncated": 0,
+              "delivered": 32,
+              "answerable_em": 19
+            }
+          },
+          "gained": 6,
+          "lost": 1,
+          "paired_cluster_95": [
+            0.0,
+            0.3125
+          ]
+        },
+        "newline": {
+          "matched_models": {
+            "parent": {
+              "em": 16,
+              "f1": 0.6577651515151515,
+              "truncated": 0,
+              "delivered": 32,
+              "answerable_em": 16
+            },
+            "specialist": {
+              "em": 21,
+              "f1": 0.68125,
+              "truncated": 0,
+              "delivered": 32,
+              "answerable_em": 20
+            }
+          },
+          "gained": 6,
+          "lost": 1,
+          "paired_cluster_95": [
+            0.0,
+            0.3125
+          ]
+        },
+        "specialist_initial_eos_exact": 1
+      },
+      "friends_dev": {
+        "questions": 24,
+        "eos": {
+          "matched_models": {
+            "parent": {
+              "em": 5,
+              "f1": 0.28935185185185186,
+              "truncated": 0,
+              "delivered": 24,
+              "answerable_em": 5
+            },
+            "specialist": {
+              "em": 9,
+              "f1": 0.4465277777777778,
+              "truncated": 0,
+              "delivered": 24,
+              "answerable_em": 9
+            }
+          },
+          "gained": 4,
+          "lost": 0,
+          "paired_cluster_95": [
+            0.04756493506493508,
+            0.3157894736842105
+          ]
+        },
+        "newline": {
+          "matched_models": {
+            "parent": {
+              "em": 6,
+              "f1": 0.5272563085063086,
+              "truncated": 0,
+              "delivered": 24,
+              "answerable_em": 6
+            },
+            "specialist": {
+              "em": 9,
+              "f1": 0.5124236874236875,
+              "truncated": 0,
+              "delivered": 24,
+              "answerable_em": 9
+            }
+          },
+          "gained": 3,
+          "lost": 0,
+          "paired_cluster_95": [
+            0.023780487804878257,
+            0.3
+          ]
+        },
+        "specialist_initial_eos_exact": 0
+      },
+      "friends_tst": {
+        "questions": 24,
+        "eos": {
+          "matched_models": {
+            "parent": {
+              "em": 5,
+              "f1": 0.3664667508417508,
+              "truncated": 0,
+              "delivered": 22,
+              "answerable_em": 5
+            },
+            "specialist": {
+              "em": 6,
+              "f1": 0.522420634920635,
+              "truncated": 0,
+              "delivered": 24,
+              "answerable_em": 6
+            }
+          },
+          "gained": 3,
+          "lost": 2,
+          "paired_cluster_95": [
+            0.0,
+            0.17647058823529413
+          ]
+        },
+        "newline": {
+          "matched_models": {
+            "parent": {
+              "em": 7,
+              "f1": 0.5864087301587302,
+              "truncated": 0,
+              "delivered": 24,
+              "answerable_em": 7
+            },
+            "specialist": {
+              "em": 7,
+              "f1": 0.6205929487179487,
+              "truncated": 0,
+              "delivered": 24,
+              "answerable_em": 7
+            }
+          },
+          "gained": 3,
+          "lost": 3,
+          "paired_cluster_95": [
+            -0.125,
+            0.125
+          ]
+        },
+        "specialist_initial_eos_exact": 0
+      }
+    },
+    "train_overlap": {
+      "val": {
+        "n": 32,
+        "same_show": 32,
+        "same_segment": 0,
+        "same_question": 0
+      },
+      "tst": {
+        "n": 32,
+        "same_show": 32,
+        "same_segment": 0,
+        "same_question": 0
+      }
+    },
+    "methods": "Fixed BM25 excerpts for the radio and long-chat questions. Full scenes for FriendsQA. All primary comparisons use identical input tokens and the same greedy generation settings.",
+    "decoding_audit": {
+      "initial_defaults_differed": [
+        "max_length",
+        "min_length",
+        "early_stopping",
+        "length_penalty",
+        "no_repeat_ngram_size"
+      ],
+      "matched_effective_settings": true,
+      "primary_specialist": {
+        "reader-transfer": {
+          "ended": 92,
+          "correct": 2
+        },
+        "matched": {
+          "ended": 152,
+          "correct": 52
+        }
+      }
+    },
+    "limits": [
+      "The specialist is a published Salesforce checkpoint. No weights were trained in this project run.",
+      "Radio questions use unseen annotated segments from shows represented in QAConv training. Third-party scenes use separate dialogue sources.",
+      "Exact matching can reward fuller names or different wording. The two 24-scene samples are small; source pretraining overlap is unknown.",
+      "31 of 40 long-chat inputs reach the T5 tokenizer truncation limit; neither radio nor scene inputs were truncated."
+    ],
+    "local_evidence_sha256": "02a03cdb4e14dc7a554efa2b70937705d7a775e573c535575913d7effec4eedf"
   }
 }

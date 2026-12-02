@@ -41,7 +41,21 @@
         <p>SQuAD and QuAC each contributed 12 answerable and 12 unanswerable questions from 24 articles. The paired set used 16 held-out questions, each with two versions of its evidence. The benchmark counted an exact reference match on answerable items and an explicit abstention on unanswerable items. QuAC was selected for follow-up after the first two results. These small samples leave the size of any future gain uncertain.</p>
         <p>Each follow-up sample contained 16 fresh SQuAD questions and 16 fresh QuAC first turns, half answerable. We kept the same generated answers, excerpt reader and thresholds. A frozen DeBERTa verifier received the question and the proposed answer together. An unsupported answer was withheld. Both setups answered the same 13 of the 32 answerable questions correctly across the two samples. A token-level verifier left the first sample at 17/32. A separate 16-input passage-pair test scored 3/16 before the answer check and 5/16 after it, but both apparent gains involved questionable labels. One supposedly insufficient passage explicitly named the requested river branch.</p>
       </details>
-      <ul class="evidence-links"><li><a href="data/evidence-check/summary.json" download>Evidence checks and scoring details (JSON)</a></li><li><a href="https://arxiv.org/abs/2609.37469">RINSE paper</a></li><li><a href="https://aclanthology.org/2026.aacl-long.153/">GRAB-RAG verification method</a></li><li><a href="https://aclanthology.org/D18-1241/">QuAC data collection</a></li></ul>
+      <h3 id="conversation-reader">Does a reader trained on transcripts answer more questions correctly?</h3>
+      <p>We compared the public UnifiedQA-base reader with Salesforce’s version trained on conversation questions. Both have 223 million parameters. We gave them identical excerpts, questions and decoding settings. All weights came from the publishers.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Exact short answers from the two published readers">
+        <table class="results-table"><caption>Answers matching a reference after normalization · 2 December 2026</caption>
+          <thead><tr><th scope="col">Question set</th><th scope="col">UnifiedQA</th><th scope="col">After QAConv training</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">QAConv radio excerpts, two samples</th><td>8/32 · 15/32</td><td>14/32 · 20/32</td></tr>
+            <tr><th scope="row">FriendsQA television scenes, two samples</th><td>5/24 · 5/24</td><td>9/24 · 6/24</td></tr>
+            <tr><th scope="row">LoCoMo long-chat questions</th><td>4/40</td><td>3/40</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The radio excerpts were new segments of shows that also appeared in QAConv training. The television scenes came from a separate dataset. In one scene, Monica mentions a sock by Chandler’s bed. The parent reader answered “no” and the specialist identified the sock. Other gains came from wording, including giving a full name. With a different question separator, the television totals were 13/48 and 16/48. The long-chat comparison had 31 inputs cut short by both readers’ token limit.</p>
+      <p class="result-note">An initial comparison inherited the specialist’s 30-token minimum and other checkpoint defaults. Its short answers often continued into unrelated text. The table uses the corrected run after every effective decoding setting was matched.</p>
+      <ul class="evidence-links"><li><a href="data/evidence-check/summary.json" download>Evidence checks, reader comparisons and scoring (JSON)</a></li><li><a href="https://arxiv.org/abs/2609.37469">RINSE paper</a></li><li><a href="https://aclanthology.org/2026.aacl-long.153/">GRAB-RAG verification method</a></li><li><a href="https://aclanthology.org/D18-1241/">QuAC data collection</a></li><li><a href="https://github.com/salesforce/QAConv">QAConv study and checkpoints</a></li><li><a href="https://github.com/emorynlp/FriendsQA">FriendsQA reference answers</a></li></ul>
     </section>
     <section class="result-section" id="source-selection" aria-labelledby="selection-title">
       <p class="eyebrow">Harness · 2 December 2026</p>
