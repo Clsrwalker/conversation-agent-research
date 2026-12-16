@@ -4,9 +4,9 @@ Research website by Xiang Li.
 
 **Website:** https://clsrwalker.github.io/conversation-agent-research/
 
-The site has two reading pages, Overview and Results. Results presents a
-matched document-selection task comparison and the interview-training
-development comparison, with source data and the limitations of each.
+The site has two reading pages, Overview and Results. Results includes
+interactive loss curves, a comparison of two interviewer checkpoints on
+48 paired simulated interviews, and earlier evidence and selection studies.
 
 The static files work without a model server. The private Harness Lab is a
 separate application and requires the owner's private connection. This site
@@ -20,5 +20,5 @@ Review and push this independent checkout. The exporter does not push or delete
 stale files automatically. Preserve `.git` and review removals against the
 previous managed-file hashes before updating `.github-pages-export.json`.
 
-The publication contains only the curated static output and two aggregate
-downloads. Raw transcripts, prompts and individual model outputs stay local.
+The publication includes curated pages, aggregate measurements and training
+step statistics. Raw transcripts, prompts and individual model outputs stay local.

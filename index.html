@@ -7,6 +7,7 @@
   <meta name="description" content="Research on a general-purpose agent harness, with measured results and their limits.">
   <link rel="icon" href="favicon.svg">
   <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="sft.css">
   <script src="site.js" defer></script>
 </head>
 <body>
@@ -39,6 +40,22 @@
       <div class="section-heading">
         <h2 id="measured-result-title">Measured results</h2>
       </div>
+      <article class="result-panel study-feature" aria-labelledby="sft-title">
+        <div class="result-intro">
+          <p class="eyebrow">Interview training · 16 December 2026</p>
+          <h3 id="sft-title">Eight more interviews passed. False completions also rose.</h3>
+          <p>We compared two Qwen3.5-9B checkpoints on 48 new simulated interviews. The third round of training improved the pass rate, but five new false completions ruled out an overall win.</p>
+        </div>
+        <figure class="home-bars">
+          <figcaption>Full interviews passed <span>Out of 48</span></figcaption>
+          <div><span>SFT2</span><i style="--score:4.16667%"></i><b>2</b></div>
+          <div><span>SFT3</span><i style="--score:20.83333%"></i><b>10</b></div>
+        </figure>
+        <div class="result-bottom">
+          <a class="text-link" href="interview-training.html#sft">Compare interview outcomes</a>
+          <a class="text-link" href="interview-training.html#loss-curves">Explore the loss curves</a>
+        </div>
+      </article>
       <article class="result-panel source-panel" aria-labelledby="evidence-result-title">
         <div class="result-intro"><p class="eyebrow">Source-based answers · 2 December 2026</p>
           <h3 id="evidence-result-title">Answering from passages and conversations</h3>
