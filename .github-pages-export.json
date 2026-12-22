@@ -40,8 +40,8 @@
     },
     {
       "path": "data/sft/comparison.json",
-      "sha256": "0493d75600d63772a88738e695bc102adb209e97ffd0f2bc7c7c91e898c6fdb2",
-      "bytes": 89484
+      "sha256": "ad85b0b0499c572a6fabbc7e2f89289532e15bd365307565597d86165fc8306d",
+      "bytes": 89812
     },
     {
       "path": "data/sft/sft4-steps.csv",
@@ -50,8 +50,8 @@
     },
     {
       "path": "data/sft/sft4.json",
-      "sha256": "b0daa870722abd8b3c16d9fe1d8df32fbf00c2d470f85b537568b270ff90432a",
-      "bytes": 4239
+      "sha256": "e42758f60c9401dd02ce10503e53674765bccd6185b8ceffd8ef1a1aecf956aa",
+      "bytes": 5008
     },
     {
       "path": "data/sft/steps.csv",
@@ -70,18 +70,18 @@
     },
     {
       "path": "index.html",
-      "sha256": "73d45cf13397f45a4a40206e64e37726e22bd8e5db4fb7030276679f77849360",
-      "bytes": 6862
+      "sha256": "8d0db123bbcecfc7e9a6f40c6e05fa5a813dcb03593249ca890da801209a4b0c",
+      "bytes": 6876
     },
     {
       "path": "interview-training.html",
-      "sha256": "305509952b67860194818b948c2173d85b168ba46c4842be9374b68bbe4df598",
-      "bytes": 202439
+      "sha256": "1e4550e2c58b2f27e87a4eba06e394ffa136b18ed3cacde52eedcf2517c25a4c",
+      "bytes": 204377
     },
     {
       "path": "sft.css",
-      "sha256": "338e6dc9478966dd42b3e1194873272dfc2da29d16f19dcf30767063df5b3360",
-      "bytes": 15031
+      "sha256": "1c3644bac0447967e91af4fabc09460a6539f877e22924cb31dba786c1f60157",
+      "bytes": 15102
     },
     {
       "path": "sft.js",

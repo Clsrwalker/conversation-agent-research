@@ -5,7 +5,7 @@
   "design": "48 paired English simulated interviews on a previously used test set. Three independent AI reviewers, blinded to configuration. Fixed controller, openings, decision model and budgets. Follow-up turns depend on the displayed reply.",
   "control": "Step 866 for dialogue decisions, original evidence reader.",
   "sft4": "Step 866 for both dialogue decisions and evidence reading. The reader runtime, quantization and decoding also changed.",
-  "pass_definition": "Strict whole-interview pass including an appropriate completion or authorized exit.",
+  "pass_definition": "The interview pass rate is the share of all interviews that ended appropriately and met the requirements for replies, records and commitments. A properly handled explicit exit can pass. Unfinished, undelivered or unresolved interviews do not pass.",
   "primary": {
     "n": 48,
     "control": 8,
@@ -169,5 +169,23 @@
         "reply_nll": 0.8439465277931757
       }
     ]
+  },
+  "primary_metric": "Interview pass rate",
+  "historical_comparison": {
+    "scope": "First 48 scenarios, same pass criteria, separate blind reviews. SFT3 used the original reader on 16 December. SFT4 handled both decisions and reading on 22 December. The historical difference is descriptive.",
+    "SFT3": {
+      "n": 48,
+      "passed": 10,
+      "passed_after_completion": 8,
+      "passed_after_exit": 2,
+      "normal_completion": 28
+    },
+    "SFT4": {
+      "n": 48,
+      "passed": 19,
+      "passed_after_completion": 16,
+      "passed_after_exit": 3,
+      "normal_completion": 35
+    }
   }
 }
