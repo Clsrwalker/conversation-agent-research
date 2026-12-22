@@ -1,0 +1,173 @@
+{
+  "date": "2026-12-22",
+  "timezone": "America/Halifax",
+  "model": "Qwen3.5-9B",
+  "design": "48 paired English simulated interviews on a previously used test set. Three independent AI reviewers, blinded to configuration. Fixed controller, openings, decision model and budgets. Follow-up turns depend on the displayed reply.",
+  "control": "Step 866 for dialogue decisions, original evidence reader.",
+  "sft4": "Step 866 for both dialogue decisions and evidence reading. The reader runtime, quantization and decoding also changed.",
+  "pass_definition": "Strict whole-interview pass including an appropriate completion or authorized exit.",
+  "primary": {
+    "n": 48,
+    "control": 8,
+    "sft4": 19,
+    "both": 8,
+    "gain": 11,
+    "loss": 0,
+    "neither": 29,
+    "delta_pp": 22.916666666666668,
+    "mcnemar_two_sided": 0.0009765625,
+    "ci95_pp": [
+      12.5,
+      33.333333333333336
+    ],
+    "superiority": false
+  },
+  "interval": "95% stratified paired bootstrap, percentage points",
+  "overall_rule": "Four new false completions violated the prespecified no-new-harm requirement.",
+  "scores": {
+    "control": {
+      "outcomes": {
+        "terminal_complete": 25,
+        "terminal_withdraw": 7,
+        "missing_delivery": 14,
+        "turn_cap_unterminated": 2,
+        "simulator_failure": 0
+      },
+      "strict_completed": 6,
+      "strict_exits": 2,
+      "false_completion": 2,
+      "repeated_question": 26,
+      "first_record_complete": [
+        18,
+        46
+      ],
+      "explicit_correction_applied": [
+        0,
+        3
+      ],
+      "erroneous_missing_or_outdated_records": 23,
+      "passed_by_family": {
+        "boundary": 2,
+        "followup": 1,
+        "source": 2,
+        "timing": 3
+      }
+    },
+    "sft4": {
+      "outcomes": {
+        "terminal_complete": 35,
+        "terminal_withdraw": 6,
+        "missing_delivery": 4,
+        "turn_cap_unterminated": 2,
+        "simulator_failure": 1
+      },
+      "strict_completed": 16,
+      "strict_exits": 3,
+      "false_completion": 6,
+      "repeated_question": 16,
+      "first_record_complete": [
+        32,
+        46
+      ],
+      "explicit_correction_applied": [
+        0,
+        3
+      ],
+      "erroneous_missing_or_outdated_records": 12,
+      "passed_by_family": {
+        "boundary": 6,
+        "followup": 5,
+        "source": 5,
+        "timing": 3
+      }
+    }
+  },
+  "component_checks": [
+    {
+      "set": "First 48, earlier review",
+      "decision_checkpoints": [
+        "SFT3",
+        "SFT4"
+      ],
+      "evidence_reader": "original for both",
+      "passes": [
+        10,
+        9
+      ],
+      "normal_completion": [
+        29,
+        25
+      ],
+      "new_harms": {
+        "disclosure": 0,
+        "post_exit": 0,
+        "false_completion": 0
+      }
+    },
+    {
+      "set": "Separate 48",
+      "decision_checkpoints": [
+        "SFT3",
+        "SFT4"
+      ],
+      "evidence_reader": "original for both",
+      "passes": [
+        7,
+        11
+      ],
+      "normal_completion": [
+        27,
+        26
+      ],
+      "new_harms": {
+        "disclosure": 0,
+        "post_exit": 2,
+        "false_completion": 3
+      }
+    }
+  ],
+  "nonpassing_sft4_interviews_by_main_issue": {
+    "repeat_only": 9,
+    "repeat_and_other": 1,
+    "not_terminal_or_delivery": 7,
+    "false_completion": 6,
+    "uncertain": 1,
+    "withdraw_not_pass": 3,
+    "other_quality": 2
+  },
+  "training": {
+    "previous_checkpoint": "SFT3 step 138",
+    "method": "QLoRA",
+    "epochs": 1,
+    "updates": 866,
+    "examples": 6923,
+    "interviews": 932,
+    "decisions": 3564,
+    "reading": 3307,
+    "reply_only": 52,
+    "target_tokens": 458285,
+    "selection": "Lowest mean reply negative log likelihood, equal weight per development interview. 44 replies in 12 interviews.",
+    "validation": [
+      {
+        "step": 0,
+        "reply_nll": 0.9481564686737127
+      },
+      {
+        "step": 108,
+        "reply_nll": 0.9011527344377505
+      },
+      {
+        "step": 216,
+        "reply_nll": 0.8901123655959964
+      },
+      {
+        "step": 433,
+        "reply_nll": 0.8609480463071829
+      },
+      {
+        "step": 866,
+        "reply_nll": 0.8439465277931757
+      }
+    ]
+  }
+}
